@@ -648,7 +648,7 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/7-integrate
-          commit: 52c6c64
+          commit: api-0.8.0
           entrypoint: harmony-r
         parameters:
           - theta: [0.1, 2]
