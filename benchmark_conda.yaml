@@ -97,41 +97,41 @@ stages:
       - id: properties_info
         path: "{module.id}_properties.yaml"
     modules:
-#      - id: d_integration
-#        provides: {runs_feat: "yes", runs_pca: "yes", runs_intg8: "yes"}
-#        name: "R-based dataset downloads (integration collection)"
-#        software_environment: r_conda
-#        repository:
-#          url: https://github.com/omni-scrna/1-data
-#          commit: api-0.8.0
-#        parameters:
-#          - dataset_name: "be1"
-#            batch_var: Sample
-#            labels_var: clusters.truth
-#            sample_var: Sample
-#          - dataset_name: "pancreas"
-#            batch_var: study
-#            labels_var: clusters.truth
-#            sample_var: study
-#      - id: d_pca
-#        provides: {runs_pca: "yes"}
-#        name: "R-based dataset downloads (PCA collection)"
-#        software_environment: r_conda
-#        repository:
-#          url: https://github.com/omni-scrna/1-data
-#          commit: api-0.8.0
-#        parameters:
-#          - dataset_name: "sc-mix"
-#            batch_var: null
-#            labels_var: cell_line
-#            sample_var: null
+      - id: d_integration
+        provides: {runs_feat: "yes", runs_pca: "yes", runs_intg8: "yes"}
+        name: "R-based dataset downloads (integration collection)"
+        software_environment: r_conda
+        repository:
+          url: https://github.com/omni-scrna/1-data
+          commit: api-0.8.0
+        parameters:
+          - dataset_name: "be1"
+            batch_var: Sample
+            labels_var: clusters.truth
+            sample_var: Sample
+          - dataset_name: "pancreas"
+            batch_var: study
+            labels_var: clusters.truth
+            sample_var: study
+      - id: d_pca
+        provides: {runs_pca: "yes"}
+        name: "R-based dataset downloads (PCA collection)"
+        software_environment: r_conda
+        repository:
+          url: https://github.com/omni-scrna/1-data
+          commit: api-0.8.0
+        parameters:
+          - dataset_name: "sc-mix"
+            batch_var: null
+            labels_var: cell_line
+            sample_var: null
       - id: d_feat_sel
         provides: {runs_feat: "yes"}
         name: "R-based dataset downloads (feature selection collection)"
         software_environment: r_conda
         repository:
-          #url: https://github.com/omni-scrna/1-data
-          url: file:///home/mark/projects/omb/1-data
+          url: https://github.com/omni-scrna/1-data
+          #url: file:///home/mark/projects/omb/1-data
           commit: api-0.8.0
         parameters:
           - dataset_name: "be1-subset"
@@ -143,8 +143,8 @@ stages:
         name: "R-based dataset downloads (cell type annotation collection)"
         software_environment: r_conda
         repository:
-          #url: https://github.com/omni-scrna/1-data
-          url: file:///home/mark/projects/omb/1-data
+          url: https://github.com/omni-scrna/1-data
+          #url: file:///home/mark/projects/omb/1-data
           commit: api-0.8.0
         parameters:
           - dataset_name: "cb"
