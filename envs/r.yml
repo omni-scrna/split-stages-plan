@@ -17,4 +17,4 @@ dependencies:
   - bioconductor-scuttle
   - r-stringr
   - r-yaml
-  - r-obkit>=0.0.7
+  - r-obkit >=0.1.0,<0.2

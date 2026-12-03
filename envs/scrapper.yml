@@ -6,6 +6,7 @@ channels:
 - nodefaults
 dependencies:
 - r-base >=4.5
+- r-obkit >=0.1.0,<0.2
 - bioconductor-scrapper *
 - bioconductor-biocsingular *
 - bioconductor-rhdf5 *
