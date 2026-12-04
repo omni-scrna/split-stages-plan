@@ -15,6 +15,6 @@ dependencies:
   - bioconductor-scrnaseq
   - bioconductor-scrapper
   - bioconductor-scuttle
-  - r-argparser
   - r-stringr
   - r-yaml
+  - r-obkit >=0.1.0,<0.2
