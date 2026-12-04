@@ -55,6 +55,9 @@ software_environments:
   count-factor:
     name: count-factor
     conda: envs/cntfct.yml
+  bixverse:
+    name: bixverse 0.10.0 (r-bixverse from almost-conductor)
+    conda: envs/bixverse.yml
   sklearn:
     name: sklearn multi-module
     conda: envs/sklearn.yml
@@ -284,6 +287,20 @@ stages:
       - id: loadings_tsv
         path: "{module.id}_loadings.tsv"
     modules:
+      # bixverse standardises genes by default (normalise_variance = TRUE);
+      # randomised SVD on a dense copy of the matrix.
+      - id: pc_bixverse
+        requires: {runs_pca: "yes"}
+        name: "bixverse PCA (randomised SVD, standardised)"
+        software_environment: "bixverse"
+        repository:
+          url: https://github.com/omni-scrna/bixverse
+          commit: 6feb7c4
+          entrypoint: pca
+        parameters:
+          - n_components: 50
+            random_seed: 42
+
       - id: pc_scanpy
         requires: {runs_pca: "yes"}
         name: "scanpy PCA"
@@ -499,6 +516,17 @@ stages:
           - n_neighbors: 15
             random_seed: 42
             flavor: "umap"
+      # exact kmknn kNN; connectivities are the Jaccard SNN graph (pruned < 1/16)
+      - id: nn_bixverse
+        name: "bixverse KNN + SNN graph"
+        software_environment: "bixverse"
+        repository:
+          url: https://github.com/omni-scrna/bixverse
+          commit: 6feb7c4
+          entrypoint: knn
+        parameters:
+          - n_neighbors: 15
+            random_seed: 42
       - id: nn_rapids
         name: "rapids-singlecell KNN graph (GPU)"
         software_environment: "rapids_singlecell"
@@ -598,6 +626,16 @@ stages:
           - flavor: ["leiden_modularity", "leiden_cpm", "multilevel", "walktrap"]
             resolution: [0.5, 1.0]
             walktrap_steps: [2, 4]
+            random_seed: 42
+      - id: cl_bixverse
+        name: "bixverse Leiden clustering"
+        software_environment: "bixverse"
+        repository:
+          url: https://github.com/omni-scrna/bixverse
+          commit: 6feb7c4
+          entrypoint: cluster
+        parameters:
+          - resolution: [0.5, 1.0]
             random_seed: 42
       - id: cl_rapids
         name: "rapids-singlecell graph clustering (GPU)"
