@@ -1,0 +1,9 @@
+{
+  "stage": "CLUST_O",
+  "version": "0.1.0",
+  "benchmark": "omni-scrna/split-stages-plan",
+  "args": [
+    { "flag": "--neighbors_h5", "type": "path", "help": "H5 file with neighbors" },
+    { "flag": "--rawdata_clusters_truth_num", "type": "path", "help": "text file holding the true number of clusters" }
+  ]
+}

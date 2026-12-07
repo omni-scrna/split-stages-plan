@@ -653,6 +653,50 @@ stages:
           - method: "rapids-louvain"
             resolution: [0.5, 1.0]
 
+  # CLUST_O: Leiden told the true number of clusters (DATA's
+  # rawdata_clusters_truth_num): each module searches the resolution that gives
+  # it (the same bisection schedule in every module), so arms compare at matched
+  # granularity, which a fixed resolution grid does not give across graphs.
+  # Same output id as CLUST, so CLUST_M scores these too.
+  - id: CLUST_O
+    inputs:
+      - neighbors_h5
+      - rawdata_clusters_truth_num
+    outputs:
+      - id: clusters_tsv
+        path: "{module.id}_clusters.tsv"
+    modules:
+      - id: cl_scanpy_oracle
+        name: "scanpy Leiden at the true number of clusters"
+        software_environment: "scanpy"
+        repository:
+          url: https://github.com/omni-scrna/scanpy
+          commit: ecdb82d
+          entrypoint: cluster-with-oracle
+        parameters:
+          - flavor: ["igraph", "leidenalg"]
+            random_seed: 42
+      - id: cl_bixverse_oracle
+        name: "bixverse Leiden at the true number of clusters"
+        software_environment: "bixverse"
+        repository:
+          url: https://github.com/omni-scrna/bixverse
+          commit: bb8f2b9
+          entrypoint: cluster-with-oracle
+        parameters:
+          - random_seed: 42
+      - id: cl_rapids_oracle
+        name: "rapids-singlecell Leiden at the true number of clusters (GPU)"
+        software_environment: "rapids_singlecell"
+        requires_capabilities: [gpu]
+        repository:
+          url: https://github.com/omni-scrna/rapids-singlecell
+          commit: 89322e2
+          entrypoint: cluster-with-oracle
+        parameters:
+          - method: "rapids-leiden"
+            random_seed: 42
+
   - id: CLUST_M
     inputs:
       - clusters_tsv
