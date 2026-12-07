@@ -295,7 +295,7 @@ stages:
         software_environment: "bixverse"
         repository:
           url: https://github.com/omni-scrna/bixverse
-          commit: 6feb7c4
+          commit: b3bfbfb
           entrypoint: pca
         parameters:
           - n_components: 50
@@ -522,7 +522,7 @@ stages:
         software_environment: "bixverse"
         repository:
           url: https://github.com/omni-scrna/bixverse
-          commit: 6feb7c4
+          commit: b3bfbfb
           entrypoint: knn
         parameters:
           - n_neighbors: 15
@@ -632,7 +632,7 @@ stages:
         software_environment: "bixverse"
         repository:
           url: https://github.com/omni-scrna/bixverse
-          commit: 6feb7c4
+          commit: b3bfbfb
           entrypoint: cluster
         parameters:
           - resolution: [0.5, 1.0]
