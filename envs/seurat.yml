@@ -16,7 +16,6 @@ dependencies:
 - bioconductor-rhdf5 *
 - bioconductor-hdf5array *
 - r-data.table *
-- r-argparser *
 - r-magrittr *
 - r-yaml *
 - bioconductor-glmgampoi >=1.22.0,<2
@@ -24,3 +23,4 @@ dependencies:
 - bioconductor-scran *
 - bioconductor-scuttle *
 - bioconductor-singlecellexperiment *
+- r-obkit >=0.2.0,<0.3

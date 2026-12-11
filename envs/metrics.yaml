@@ -31,6 +31,7 @@ dependencies:
   - r-yaml *
   - pip
   - pyyaml *
-  - obkit >=0.1.0,<0.2
+  - obkit >=0.2.0,<0.3
+  - r-obkit >=0.2.0,<0.3
   - pip:
     - scib-metrics
