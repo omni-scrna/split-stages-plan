@@ -14,7 +14,7 @@ picks:
   ISOMAP: {dr_isomap: first}
   NNG:  {nn_scanpy: first}
   CLUST: {cl_scanpy: first, cl_seurat: first, cl_scrapper: first}
-  EMBED_M: {em_metrics_py: all}  # em_metrics_r lacks embedding_class_metrics_tsv
+  EMBED_M: {'*': all}
   NORM_M: {"*": all}
   CLUST_M: {"*": all}
   GRAPH_M: {'*': all}

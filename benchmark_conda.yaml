@@ -488,11 +488,9 @@ stages:
   # a member must produce every gathered id, so it cannot be a second `from`.
   - id: EMBED_M
     # em_metrics_r (poem), measured on be1 (27,815 cells): 12.0 GB peak, 4 min, one
-    # core, per embedding; all-pairs, so memory grows with n_cells^2, and members
-    # run one after another. em_metrics_py scores `cores` members at once (ob
-    # exports cores as OMP_NUM_THREADS), each in chunks of ~1 GB.
+    # core, per embedding; all-pairs, so memory grows with n_cells^2
     resources:
-      mem_mb: 16000
+      mem_mb: 180000
       cores: 8
     inputs:
       - rawdata_clusters_truth
