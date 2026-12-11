@@ -37,9 +37,21 @@ software_environments:
   sam:
     name: SAM (sc-sam)
     conda: envs/sam.yml
-  metrics:
-    name: metrics env
-    conda: envs/metrics.yaml
+  metrics_py:
+    name: metrics, Python entrypoints
+    conda: envs/metrics-py.yml
+  metrics_scib:
+    name: metrics, integration-py (scib-metrics)
+    conda: envs/metrics-scib.yml
+  metrics_r:
+    name: metrics, R entrypoints (poem)
+    conda: envs/metrics-r.yml
+  metrics_integration_r:
+    name: metrics, integration-r (CellMixS)
+    conda: envs/metrics-integration-r.yml
+  metrics_report:
+    name: metrics, pca-report (Quarto)
+    conda: envs/metrics-report.yml
   py_conda:
     name: Python conda env
     conda: envs/py.yml
@@ -65,9 +77,6 @@ software_environments:
   # and are pruned from the DAG unless the run passes `--with-capability gpu`.
   # That field needs omnibenchmark >= 0.7.0; older versions ignore it and would
   # schedule these modules on a CPU host; comment the modules by hand if you're on 0.6.0
-  report:
-    name: Quarto + R (knitr) for the REPORT gather
-    conda: envs/report.yaml
   rapids_singlecell:
     name: rapids-singlecell (GPU)
     conda: envs/rapids-singlecell.yml
@@ -498,14 +507,14 @@ stages:
     modules:
       - id: em_metrics_r
         name: "Embedding metrics in R"
-        software_environment: "metrics"
+        software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
           commit: api-0.8.0
           entrypoint: embedding-r
       - id: em_metrics_py
         name: "Embedding metrics in python (scikit-learn)"
-        software_environment: "metrics"
+        software_environment: "metrics_py"
         repository:
           url: https://github.com/omni-scrna/metrics
           commit: api-0.8.0
@@ -567,7 +576,7 @@ stages:
     modules:
       - id: nn_metrics_r
         name: "Graph metrics in R"
-        software_environment: "metrics"
+        software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
           commit: api-0.8.0
@@ -586,7 +595,7 @@ stages:
     modules:
       - id: geometry_metrics_py
         name: "Pairwise representation geometry metrics"
-        software_environment: "metrics"
+        software_environment: "metrics_py"
         repository:
           url: https://github.com/omni-scrna/metrics
           commit: api-0.8.0
@@ -679,7 +688,7 @@ stages:
     modules:
       - id: cl_metrics_r
         name: "Partition metrics in R"
-        software_environment: "metrics"
+        software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
           commit: api-0.8.0
@@ -749,7 +758,7 @@ stages:
     modules:
       - id: in_metrics_r
         name: "Integration metrics in R"
-        software_environment: "metrics"
+        software_environment: "metrics_integration_r"
         repository:
           url: https://github.com/omni-scrna/metrics
           commit: api-0.8.0
@@ -762,7 +771,7 @@ stages:
             ldf_n_dim: 20 # pre/post dims used for ldfDiff's LDF subspace (matches ldfDiff's own default)
       - id: in_metrics_py
         name: "Integration metrics in python (scib-metrics + sklearn)"
-        software_environment: "metrics"
+        software_environment: "metrics_scib"
         repository:
           url: https://github.com/omni-scrna/metrics
           commit: api-0.8.0
@@ -888,7 +897,7 @@ stages:
     modules:
       - id: an_metrics_r
         name: "Annotation metrics in R"
-        software_environment: "metrics"
+        software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
           commit: api-0.8.0
@@ -989,7 +998,7 @@ stages:
     modules:
       - id: nm_metrics_r
         name: "Normalization metrics in R"
-        software_environment: "metrics"
+        software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
           commit: api-0.8.0
@@ -1010,7 +1019,7 @@ stages:
     modules:
       - id: pca_metrics_py
         name: "PCA accuracy vs exact reference"
-        software_environment: "metrics"
+        software_environment: "metrics_py"
         repository:
           url: https://github.com/omni-scrna/metrics
           commit: api-0.8.0
@@ -1030,7 +1039,7 @@ stages:
     modules:
       - id: pca_results
         name: "PCA metrics, all tables row-bound"
-        software_environment: "metrics"
+        software_environment: "metrics_py"
         repository:
           url: https://github.com/omni-scrna/metrics
           commit: api-0.8.0
@@ -1046,7 +1055,7 @@ stages:
     modules:
       - id: pca_report
         name: "PCA accuracy report (Quarto)"
-        software_environment: "report"
+        software_environment: "metrics_report"
         repository:
           url: https://github.com/omni-scrna/metrics
           commit: api-0.8.0
