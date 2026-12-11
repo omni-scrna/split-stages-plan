@@ -12,7 +12,7 @@ picks:
   ISOMAP: {dr_isomap: first}
   NNG:  {nn_scanpy: first}
   GRAPH_M: {'*': all}
-  EMBED_M: {'*': all}
+  EMBED_M: {em_metrics_py: all}  # em_metrics_r lacks embedding_class_metrics_tsv
   PCA_M: {'*': all}
   PCA_RESULTS: {'*': all}
   REPORT_PCA: {'*': all}

@@ -101,7 +101,7 @@ stages:
         path: "{module.id}_properties.yaml"
     modules:
       - id: d_integration
-        provides: {runs_feat: "yes", runs_pca: "yes", runs_intg8: "yes"}
+        provides: { runs_feat: "yes", runs_pca: "yes", runs_intg8: "yes" }
         name: "R-based dataset downloads (integration collection)"
         software_environment: r_conda
         repository:
@@ -117,7 +117,7 @@ stages:
             labels_var: clusters.truth
             sample_var: study
       - id: d_pca
-        provides: {runs_pca: "yes"}
+        provides: { runs_pca: "yes" }
         name: "R-based dataset downloads (PCA collection)"
         software_environment: r_conda
         repository:
@@ -129,7 +129,7 @@ stages:
             labels_var: cell_line
             sample_var: null
       - id: d_feat_sel
-        provides: {runs_feat: "yes"}
+        provides: { runs_feat: "yes" }
         name: "R-based dataset downloads (feature selection collection)"
         software_environment: r_conda
         repository:
@@ -142,7 +142,7 @@ stages:
             labels_var: Sample
             sample_var: Sample
       - id: d_annotation
-        provides: {runs_feat: "yes"}
+        provides: { runs_feat: "yes" }
         name: "R-based dataset downloads (cell type annotation collection)"
         software_environment: r_conda
         repository:
@@ -174,6 +174,9 @@ stages:
           url: https://github.com/omni-scrna/scrapper
           commit: api-0.8.0
           entrypoint: filter
+        parameters:
+          - backend: memory
+            min_cells: 5
 
   - id: NORM
     provides: [nonneg]
@@ -188,13 +191,15 @@ stages:
           - script: validators/NORM/normalized_h5/validate.py
     modules:
       - id: nr_scrapper
-        provides: {nonneg: "yes"}
+        provides: { nonneg: "yes" }
         name: "scrapper-based normalization"
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
           commit: api-0.8.0
           entrypoint: normalize
+        parameters:
+          - backend: memory
       - id: nr_scanpy
         name: "Python-based scRNA-seq normalization methods"
         software_environment: "py_conda"
@@ -230,7 +235,7 @@ stages:
     modules:
       - id: fe_seurat
         # TODO: move the requires to the stage level
-        requires: {runs_feat: "yes"}
+        requires: { runs_feat: "yes" }
         name: "seurat-based gene selection"
         software_environment: "seurat"
         repository:
@@ -241,7 +246,7 @@ stages:
           - selection_type: ["seurat_vst", "seurat_vst_batch", "mixhvg"]
             number_selected: 2000
       - id: fe_scrapper
-        requires: {runs_feat: "yes"}
+        requires: { runs_feat: "yes" }
         name: "scrapper-based gene selection"
         software_environment: "scrapper"
         repository:
@@ -249,9 +254,10 @@ stages:
           commit: api-0.8.0
           entrypoint: select
         parameters:
-          - number_selected: 2000
+          - backend: memory
+            number_selected: 2000
       - id: fe_scanpy
-        requires: {runs_feat: "yes"}
+        requires: { runs_feat: "yes" }
         name: "scanpy-based gene selection"
         software_environment: "scanpy"
         repository:
@@ -263,7 +269,7 @@ stages:
             number_selected: 2000
           #- flavor: ["pearson_residuals", "scanpy_seurat", "scanpy_cell_ranger"]
       - id: fe_sam
-        requires: {runs_feat: "yes"}
+        requires: { runs_feat: "yes" }
         name: "SAM gene selection"
         software_environment: "sam"
         repository:
@@ -273,6 +279,7 @@ stages:
         parameters:
           - number_selected: 2000
             random_seed: 0
+            thresh_high: 0.96
 
   - id: PCA
     resources:
@@ -290,7 +297,7 @@ stages:
       # bixverse standardises genes by default (normalise_variance = TRUE);
       # randomised SVD on a dense copy of the matrix.
       - id: pc_bixverse
-        requires: {runs_pca: "yes"}
+        requires: { runs_pca: "yes" }
         name: "bixverse PCA (randomised SVD, standardised)"
         software_environment: "bixverse"
         repository:
@@ -302,7 +309,7 @@ stages:
             random_seed: 42
 
       - id: pc_scanpy
-        requires: {runs_pca: "yes"}
+        requires: { runs_pca: "yes" }
         name: "scanpy PCA"
         software_environment: "scanpy"
         repository:
@@ -311,17 +318,21 @@ stages:
           entrypoint: pca
         parameters:
           - solver: [arpack]
-            dense: "false"
+            dense: false
+            dtype: input
+            blas_threads: 0
             n_components: 50
             random_seed: 42
           - solver: [randomized]
-            dense: "true"
+            dense: true
+            dtype: input
+            blas_threads: 0
             n_components: 50
             random_seed: 42
       # Exact reference for PCA_M: dense LAPACK SVD in float64, one parameter
       # set so PCA_M finds exactly one reference per input matrix.
       - id: pc_exact
-        requires: {runs_pca: "yes"}
+        requires: { runs_pca: "yes" }
         name: "scanpy PCA, exact reference (dense LAPACK SVD, float64)"
         software_environment: "scanpy"
         repository:
@@ -330,12 +341,13 @@ stages:
           entrypoint: pca
         parameters:
           - solver: full
-            dense: "true"
+            dense: true
             dtype: float64
+            blas_threads: 0
             n_components: 50
             random_seed: 42
       - id: pc_scrapper
-        requires: {runs_pca: "yes"}
+        requires: { runs_pca: "yes" }
         name: "scrapper PCA"
         software_environment: "scrapper"
         repository:
@@ -344,6 +356,7 @@ stages:
           entrypoint: pca
         parameters:
           - solver: [irlba]
+            dense: false
             n_components: 50
             random_seed: 42
       # `--solver` is pinned to the input density it is valid for:
@@ -352,7 +365,7 @@ stages:
       # are the sparse-input solvers. covariance-eigh is the exact control
       # randomized-halko is seed-sensitive.
       - id: pc_rapids
-        requires: {runs_pca: "yes"}
+        requires: { runs_pca: "yes" }
         name: "rapids-singlecell PCA (GPU)"
         software_environment: "rapids_singlecell"
         requires_capabilities: [gpu]
@@ -367,7 +380,7 @@ stages:
             dtype: float64
 
       - id: pc_rcppml
-        requires: {runs_pca: "yes"}
+        requires: { runs_pca: "yes" }
         name: "RcppML truncated SVD (cpu)"
         software_environment: "rcppml"
         repository:
@@ -378,18 +391,19 @@ stages:
           - solver: [lanczos, krylov]
             n_components: 50
             random_seed: 42
+            backend: cpu
 
       # Same stage, not strictly a PCA: nmf reads and writes the same
       # with factors named PC1..PCk so the downstream metrics and validators can read
       # it unchanged.
       - id: pc_rcppml_nmf
-        requires: {nonneg: "yes", runs_pca: "yes"}
+        requires: { nonneg: "yes", runs_pca: "yes" }
         name: "RcppML NMF (cpu)"
         software_environment: "rcppml"
-        # NMF is only defined on non-negative input, 
+        # NMF is only defined on non-negative input,
         # That rules out the Pearson-residual normalisations:
         # nr_seurat (sctransformv2) and nr_scanpy's
-        # analyticalPearsonResiduals. 
+        # analyticalPearsonResiduals.
         # TODO: Split nr_scanpy's two flavors into separate module ids to get the log one.
         repository:
           url: https://github.com/omni-scrna/rcppml
@@ -399,12 +413,13 @@ stages:
           - loss: [mse]
             n_components: 50
             random_seed: 42
+            backend: cpu
 
       # GPU variants.
       # We split so that the DAG can run on GPU-less hosts
       - id: pc_rcppml_gpu
         name: "RcppML truncated SVD (GPU)"
-        requires: {runs_pca: "yes"}
+        requires: { runs_pca: "yes" }
         requires_capabilities: [gpu]
         software_environment: "rcppml"
         repository:
@@ -419,7 +434,7 @@ stages:
 
       - id: pc_rcppml_nmf_gpu
         name: "RcppML NMF (GPU)"
-        requires: {nonneg: "yes", runs_pca: "yes"}
+        requires: { nonneg: "yes", runs_pca: "yes" }
         requires_capabilities: [gpu]
         software_environment: "rcppml"
         repository:
@@ -595,6 +610,7 @@ stages:
           - flavor: ["igraph", "leidenalg"]
             resolution: [0.5, 1.0]
             random_seed: 42
+            partition_type: RBConfiguration
       - id: cl_seurat
         name: "Seurat clustering"
         software_environment: "seurat"
@@ -681,7 +697,7 @@ stages:
         path: "{module.id}_corrected.tsv"
     modules:
       - id: in_harmony
-        requires: {runs_intg8: "yes"}
+        requires: { runs_intg8: "yes" }
         name: "Harmony batch correction"
         software_environment: "integrate"
         # exclude:   # is this needed? cntfct exclude from 65a3384, reason unknown; off for now
@@ -693,7 +709,7 @@ stages:
         parameters:
           - theta: [0.1, 2]
       - id: in_seurat
-        requires: {runs_intg8: "yes"}
+        requires: { runs_intg8: "yes" }
         name: "Seurat IntegrateLayers batch correction"
         software_environment: "seurat"
         # exclude:   # is this needed? cntfct exclude from 65a3384, reason unknown; off for now
@@ -706,7 +722,7 @@ stages:
           - method: [rpca]
             k_anchor: [5, 20]
       - id: in_scanorama
-        requires: {runs_intg8: "yes"}
+        requires: { runs_intg8: "yes" }
         name: "Scanorama batch correction"
         software_environment: "integrate-py"
         # exclude:   # is this needed? cntfct exclude from 65a3384, reason unknown; off for now
@@ -792,6 +808,7 @@ stages:
           - flavor: ["igraph", "leidenalg"]
             resolution: [0.5, 1.0]
             random_seed: 42
+            partition_type: RBConfiguration
 
   - id: CLUST_E
     inputs:
@@ -832,7 +849,7 @@ stages:
           - method: "rapids-kmeans"
             n_clusters: [10, 20]
             random_seed: 42
-          # hdbscan and dbscan have no seed parameter; 
+          # hdbscan and dbscan have no seed parameter;
           # Both emit -1 for noise points, which CLUST_M has to handle.
           - method: "rapids-hdbscan"
             min_samples: [10, 30]
@@ -900,7 +917,6 @@ stages:
           - factorization_type: ["newwave", "scgbm", "glmpca"]
             n_dim: 4
             random_seed: 42
-
 
   # RDIMR: raw dimensionality reduction, for methods that take raw counts and do
   # their own normalization. Reads layers['counts'] from rawdata_h5ad for the
@@ -1001,6 +1017,7 @@ stages:
           entrypoint: pca-gather
         parameters:
           - reference_module: pc_exact
+            ks: "5,10,20,30,50" # subspace sizes k for subspace_sin / scores_sin
 
   # PCA_RESULTS: every PCA_M table concatenated into one (global gather).
   - id: PCA_RESULTS
