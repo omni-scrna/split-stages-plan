@@ -323,7 +323,7 @@ stages:
         parameters:
           - n_components: 50
             random_seed: 42
-            scale: true
+            scale: [true, false]
 
       - id: pc_scanpy
         requires: { runs_pca: "yes" }
