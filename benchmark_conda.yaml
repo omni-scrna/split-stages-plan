@@ -672,7 +672,6 @@ stages:
         parameters:
           - flavor: ["walktrap"]
             walktrap_steps: [2, 4]
-            random_seed: 42
       - id: cl_bixverse
         name: "bixverse Leiden clustering"
         software_environment: "bixverse"
