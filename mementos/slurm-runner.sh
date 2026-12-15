@@ -74,7 +74,9 @@ mkdir -p logs
 # ==============================================================================
 
 # Example: run a script
-ob run benchmark_conda.yaml --unpinned -c 20 --continue-on-error
+#ob run benchmark_conda.yaml --unpinned -c 20 --continue-on-error
+ob run benchmark_conda.yaml --unpinned -c 20 --until CLUST --filter filters/scrapper.yaml
+#ob run benchmark_conda.yaml --unpinned -c 20 --until DATA
 #ob run benchmark_conda.yaml --unpinned -c 20 --filter filters/until-pca-gpu.yaml
 #ob run benchmark_conda.yaml --unpinned -c 20 --until CLUST --filter filters/until-clust-cpu.yaml
 #ob run benchmark_minimal.yaml -c 10 --with-capability gpu --until PCA --filter filters/until-pca-gpu.yaml

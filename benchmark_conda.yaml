@@ -177,7 +177,7 @@ stages:
         path: "{module.id}_size_factors.tsv"
     modules:
       - id: fi_scrapper
-        name: "scrapper-style filtering"
+        name: "scrapper-based filtering"
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
@@ -357,7 +357,7 @@ stages:
             random_seed: 42
       - id: pc_scrapper
         requires: { runs_pca: "yes" }
-        name: "scrapper PCA"
+        name: "scrapper-based PCA"
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
@@ -639,7 +639,7 @@ stages:
         #    random_seed: 42
         #  #- modularity_algorithm: ["louvain_original", "louvain_multilevel_refinement", "slm", "leiden"]
       - id: cl_scrapper
-        name: "Scrapper clustering"
+        name: "scrapper-based clustering"
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
