@@ -646,8 +646,18 @@ stages:
           commit: api-0.8.0
           entrypoint: cluster
         parameters:
-          - flavor: ["leiden_modularity", "leiden_cpm", "multilevel", "walktrap"]
+          - flavor: ["leiden_modularity", "leiden_cpm", "multilevel"]
             resolution: [0.5, 1.0]
+            random_seed: 42
+      - id: cl_scrapper_walktrap
+        name: "scrapper-based clustering"
+        software_environment: "scrapper"
+        repository:
+          url: https://github.com/omni-scrna/scrapper
+          commit: api-0.8.0
+          entrypoint: cluster
+        parameters:
+          - flavor: ["walktrap"]
             walktrap_steps: [2, 4]
             random_seed: 42
       - id: cl_bixverse

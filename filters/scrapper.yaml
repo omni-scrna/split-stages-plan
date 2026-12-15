@@ -6,4 +6,4 @@ picks:
   FEAT: {fe_scrapper: all}
   PCA:  {pc_scrapper: all}
   NNG:  {nn_scanpy: first}
-  CLUST: {cl_scrapper: all}
+  CLUST: {cl_scrapper: all, cl_scrapper_walktrap: all}
