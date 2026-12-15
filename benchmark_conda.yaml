@@ -211,7 +211,7 @@ stages:
           - backend: memory
       - id: nr_scanpy
         name: "Python-based scRNA-seq normalization methods"
-        software_environment: "py_conda"
+        software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
           commit: api-0.8.0
@@ -826,7 +826,7 @@ stages:
     modules:
       - id: cluster_optics
         name: "scikit-learn OPTICS clustering"
-        software_environment: "py_conda"
+        software_environment: "py_conda"   # TODO: should we update this env?
         repository:
           url: https://github.com/omni-scrna/clustering-py
           commit: 8b6a00a
