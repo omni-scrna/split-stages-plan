@@ -692,11 +692,11 @@ stages:
           commit: api-0.8.0
           entrypoint: cluster
         parameters:
-          - method: "rapids-leiden"
+          - flavor: "leiden"
             resolution: [0.5, 1.0]
             random_seed: 42
           # rsc louvain has no seed parameter
-          - method: "rapids-louvain"
+          - flavor: "louvain"
             resolution: [0.5, 1.0]
 
   - id: CLUST_M
@@ -876,19 +876,19 @@ stages:
           commit: api-0.8.0
           entrypoint: cluster_embedding
         parameters:
-          - method: "rapids-kmeans"
+          - flavor: "kmeans"
             n_clusters: [10, 20]
             random_seed: 42
           # hdbscan and dbscan have no seed parameter;
           # Both emit -1 for noise points, which CLUST_M has to handle.
-          - method: "rapids-hdbscan"
+          - flavor: "hdbscan"
             min_samples: [10, 30]
             min_cluster_size: 25
           # eps is an absolute distance in PCA space, so it does not transfer
           # across datasets or n_components. Measured on be1 (50 PCs): kNN
           # distances run 4.2-35.6, median 11.8 -- eps 0.5/1.0 was below the
           # closest pair in the data and labelled every cell noise.
-          - method: "rapids-dbscan"
+          - flavor: "dbscan"
             eps: [10, 14]
             min_samples: [10, 30]
 
