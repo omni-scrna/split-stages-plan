@@ -4,19 +4,19 @@
 # Edit the #SBATCH lines below to control resources.
 # ==============================================================================
 
-#SBATCH --job-name=mark-testing      # Job name (shows in squeue)
+#SBATCH --job-name=omni              # Job name (shows in squeue)
 #SBATCH --output=logs/%x_%j.out      # stdout log (%x=job name, %j=job ID)
 #SBATCH --error=logs/%x_%j.err       # stderr log
 
 # --- Time & partition ---
-#SBATCH --time=04:00:00              # Max wall time (HH:MM:SS)
+#SBATCH --time=12:00:00              # Max wall time (HH:MM:SS)
 #SBATCH --partition=main             # Partition/queue name
 
 # --- CPUs & memory ---
 #SBATCH --nodes=1                    # Number of nodes
 #SBATCH --ntasks=1                   # Number of tasks (MPI ranks)
-#SBATCH --cpus-per-task=10           # CPU cores per task
-#SBATCH --mem=100G                   # Total memory per node (e.g. 8G, 32G)
+#SBATCH --cpus-per-task=20           # CPU cores per task
+#SBATCH --mem=100G                    # Total memory per node (e.g. 8G, 32G)
 # --mem-per-cpu=4G                   # Alternative: memory per CPU core
 
 # --- GPUs (comment out if not needed) ---
@@ -74,7 +74,11 @@ mkdir -p logs
 # ==============================================================================
 
 # Example: run a script
-ob run benchmark_conda.yaml -c 10 --with-capability gpu --unpinned --until DATA
+ob run benchmark_conda.yaml --unpinned -c 20 --continue-on-error
+#ob run benchmark_conda.yaml --unpinned -c 20 --filter filters/until-pca-gpu.yaml
+#ob run benchmark_conda.yaml --unpinned -c 20 --until CLUST --filter filters/until-clust-cpu.yaml
+#ob run benchmark_minimal.yaml -c 10 --with-capability gpu --until PCA --filter filters/until-pca-gpu.yaml
+#ob run benchmark_conda.yaml -c 10 --with-capability gpu --unpinned --until DATA
 
 # ==============================================================================
 echo "Finished:  $(date)"
