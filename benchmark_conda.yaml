@@ -311,11 +311,12 @@ stages:
         software_environment: "bixverse"
         repository:
           url: https://github.com/omni-scrna/bixverse
-          commit: b3bfbfb
+          commit: api-0.8.0
           entrypoint: pca
         parameters:
           - n_components: 50
             random_seed: 42
+            scale: true
 
       - id: pc_scanpy
         requires: { runs_pca: "yes" }
@@ -557,7 +558,7 @@ stages:
         software_environment: "bixverse"
         repository:
           url: https://github.com/omni-scrna/bixverse
-          commit: b3bfbfb
+          commit: api-0.8.0
           entrypoint: knn
         parameters:
           - n_neighbors: 15
@@ -677,7 +678,7 @@ stages:
         software_environment: "bixverse"
         repository:
           url: https://github.com/omni-scrna/bixverse
-          commit: b3bfbfb
+          commit: api-0.8.0
           entrypoint: cluster
         parameters:
           - resolution: [0.5, 1.0]
