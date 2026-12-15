@@ -383,9 +383,22 @@ stages:
           commit: api-0.8.0
           entrypoint: pca
         parameters:
-          - solver: [covariance-eigh, randomized-halko]
+          - solver: covariance-eigh
+            n_components: 50
+            dtype: float64
+          - solver: lanczos
             n_components: 50
             random_seed: 42
+            dtype: float64
+          - solver: randomized-halko
+            n_components: 50
+            random_seed: 42
+            dtype: float64
+          - solver: full
+            n_components: 50
+            dtype: float64
+          - solver: jacobi
+            n_components: 50
             dtype: float64
 
       - id: pc_rcppml
