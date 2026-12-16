@@ -115,7 +115,8 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/1-data
-          commit: api-0.8.0
+          commit: main
+          #commit: e20e78f
         parameters:
           - dataset_name: "be1"
             batch_var: Sample
@@ -131,7 +132,8 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/1-data
-          commit: api-0.8.0
+          commit: main
+          #commit: e20e78f
         parameters:
           - dataset_name: "sc-mix"
             batch_var: null
@@ -144,7 +146,8 @@ stages:
         repository:
           url: https://github.com/omni-scrna/1-data
           #url: file:///home/mark/projects/omb/1-data
-          commit: api-0.8.0
+          commit: main
+          #commit: e20e78f
         parameters:
           - dataset_name: "be1-subset"
             batch_var: Sample
@@ -157,7 +160,8 @@ stages:
         repository:
           url: https://github.com/omni-scrna/1-data
           #url: file:///home/mark/projects/omb/1-data
-          commit: api-0.8.0
+          commit: main
+          #commit: e20e78f
         parameters:
           - dataset_name: "cb"
             batch_var: species
@@ -214,7 +218,8 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: api-0.8.0
+          commit: main
+          #commit: 9f2b818
           entrypoint: normalize
         parameters:
           - flavor: ["log1pCP10k", "analyticalPearsonResiduals"]
@@ -271,7 +276,8 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: api-0.8.0
+          commit: main
+          #commit: 9f2b818
           entrypoint: feat-select
         parameters:
           - flavor: ["pearson_residuals", "scanpy_seurat_v3"]
@@ -311,7 +317,8 @@ stages:
         software_environment: "bixverse"
         repository:
           url: https://github.com/omni-scrna/bixverse
-          commit: api-0.8.0
+          commit: main
+          #commit: 622bb4b
           entrypoint: pca
         parameters:
           - n_components: 50
@@ -324,7 +331,8 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: api-0.8.0
+          commit: main
+          #commit: 9f2b818
           entrypoint: pca
         parameters:
           - solver: [arpack]
@@ -347,7 +355,8 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: api-0.8.0
+          commit: main
+          #commit: 9f2b818
           entrypoint: pca
         parameters:
           - solver: full
@@ -381,7 +390,8 @@ stages:
         requires_capabilities: [gpu]
         repository:
           url: https://github.com/omni-scrna/rapids-singlecell
-          commit: api-0.8.0
+          commit: main
+          #commit: ee6c825
           entrypoint: pca
         parameters:
           - solver: covariance-eigh
@@ -546,7 +556,8 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: api-0.8.0
+          commit: main
+          #commit: 9f2b818
           entrypoint: knn
         parameters:
           - n_neighbors: 15
@@ -558,7 +569,8 @@ stages:
         software_environment: "bixverse"
         repository:
           url: https://github.com/omni-scrna/bixverse
-          commit: api-0.8.0
+          commit: main
+          #commit: 622bb4b
           entrypoint: knn
         parameters:
           - n_neighbors: 15
@@ -569,7 +581,8 @@ stages:
         requires_capabilities: [gpu]
         repository:
           url: https://github.com/omni-scrna/rapids-singlecell
-          commit: api-0.8.0
+          commit: main
+          #commit: ee6c825
           entrypoint: knn
         parameters:
           # rsc.pp.neighbors at the cuVS default
@@ -625,7 +638,8 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: api-0.8.0
+          commit: main
+          #commit: 9f2b818
           entrypoint: cluster
         parameters:
           - flavor: ["igraph", "leidenalg"]
@@ -678,7 +692,8 @@ stages:
         software_environment: "bixverse"
         repository:
           url: https://github.com/omni-scrna/bixverse
-          commit: api-0.8.0
+          commit: main
+          #commit: 622bb4b
           entrypoint: cluster
         parameters:
           - resolution: [0.5, 1.0]
@@ -689,7 +704,8 @@ stages:
         requires_capabilities: [gpu]
         repository:
           url: https://github.com/omni-scrna/rapids-singlecell
-          commit: api-0.8.0
+          commit: main
+          #commit: ee6c825
           entrypoint: cluster
         parameters:
           - flavor: "leiden"
@@ -813,7 +829,8 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: api-0.8.0
+          commit: main
+          #commit: 9f2b818
           entrypoint: knn
         parameters:
           - n_neighbors: 15
@@ -832,7 +849,8 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: api-0.8.0
+          commit: main
+          #commit: 9f2b818
           entrypoint: cluster
         parameters:
           - flavor: ["igraph", "leidenalg"]
@@ -873,7 +891,8 @@ stages:
         requires_capabilities: [gpu]
         repository:
           url: https://github.com/omni-scrna/rapids-singlecell
-          commit: api-0.8.0
+          commit: main
+          #commit: ee6c825
           entrypoint: cluster_embedding
         parameters:
           - flavor: "kmeans"
