@@ -987,7 +987,7 @@ stages:
         software_environment: "scvi"
         repository:
           url: https://github.com/omni-scrna/scvi
-          commit: cb52eda
+          commit: api-0.8.0
           entrypoint: dimred
         parameters:
           - n_top_genes: 2000
