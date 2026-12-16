@@ -849,7 +849,7 @@ stages:
     modules:
       - id: cluster_optics
         name: "scikit-learn OPTICS clustering"
-        software_environment: "py_conda"   # TODO: should we update this env?
+        software_environment: "py_conda" # TODO: should we update this env?
         repository:
           url: https://github.com/omni-scrna/clustering-py
           commit: 8b6a00a
@@ -994,6 +994,7 @@ stages:
             n_latent: 10
             max_epochs: 400
             random_seed: 42
+            permutation_seed: 0
       # scLENS (Kim et al. 2024, Nat Commun): L1 + log normalization, an RMT cut
       # against a shuffled null, then a perturbation test on what survives, so k
       # is derived. Every FILT gene; drops genes in < 15 cells, never cells.
