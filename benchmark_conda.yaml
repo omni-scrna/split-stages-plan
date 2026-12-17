@@ -826,8 +826,7 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/7-integrate-py
-          commit: main
-          #commit: fe71829
+          commit: api-0.8.0
           entrypoint: scanorama
         parameters:
           - knn: [20]
@@ -924,8 +923,7 @@ stages:
         software_environment: "py_conda" # TODO: should we update this env?
         repository:
           url: https://github.com/omni-scrna/clustering-py
-          commit: main
-          #commit: 98a49c1
+          commit: api-0.8.0
           entrypoint: cluster
         parameters:
           - min_samples: [10, 30, 50]
@@ -978,8 +976,7 @@ stages:
         software_environment: annotate
         repository:
           url: https://github.com/omni-scrna/9-annotate
-          commit: main
-          #commit: 439981c
+          commit: api-0.8.0
         parameters:
           - reference: ["HumanPrimaryCellAtlasData", "BlueprintEncodeData"]
 
@@ -1018,8 +1015,7 @@ stages:
         software_environment: count-factor
         repository:
           url: https://github.com/omni-scrna/count-factor
-          commit: main
-          #commit: d55ab05
+          commit: api-0.8.0
         parameters:
           - factorization_type: ["newwave", "scgbm", "glmpca"]
             n_dim: 4
@@ -1052,11 +1048,15 @@ stages:
         software_environment: "bipca"
         repository:
           url: https://github.com/omni-scrna/bipca
-          commit: main
-          #commit: 09dbe9a
+          commit: api-0.8.0
           entrypoint: pca
+        # api 0.8: no defaults in the module, so its former defaults are spelled out
         parameters:
           - random_seed: 42
+            n_iter: 2000
+            sinkhorn_tol: 0.00001
+            min_gene_cells: 10
+            k_max: 200
       # scVI latent space on its own seurat_v3 HVGs (scvi-tools' recipe), so its
       # genes are not a FEAT arm's. The decoder is a nonlinear MLP with no linear
       # gene loadings, so loadings_tsv is written NaN (LinearSCVI would have them).
@@ -1084,11 +1084,17 @@ stages:
         requires_capabilities: [gpu]
         repository:
           url: https://github.com/omni-scrna/omni-sclens
-          commit: main
-          #commit: a8856f5
+          commit: api-0.8.0
           entrypoint: pca
+        # api 0.8: no defaults in the module; these are scLENS's own defaults
         parameters:
           - random_seed: 42
+            device: gpu
+            signals: robust
+            min_cells_per_gene: 15
+            th: 60
+            n_perturb: 20
+            p_step: 0.001
 
   - id: NORM_M
     inputs:
