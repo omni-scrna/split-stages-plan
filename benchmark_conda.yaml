@@ -185,7 +185,8 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: api-0.8.0
+          commit: main
+          #commit: 23e4b71
           entrypoint: filter
         parameters:
           - backend: memory
@@ -209,7 +210,8 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: api-0.8.0
+          commit: main
+          #commit: 23e4b71
           entrypoint: normalize
         parameters:
           - backend: memory
@@ -228,7 +230,8 @@ stages:
         software_environment: "seurat"
         repository:
           url: https://github.com/omni-scrna/seurat
-          commit: api-0.8.0
+          commit: main
+          #commit: 835dd0e
           entrypoint: normalize
         parameters:
           - flavor: ["sctransformv2"]
@@ -254,7 +257,8 @@ stages:
         software_environment: "seurat"
         repository:
           url: https://github.com/omni-scrna/seurat
-          commit: api-0.8.0
+          commit: main
+          #commit: 835dd0e
           entrypoint: select
         parameters:
           - selection_type: ["seurat_vst", "seurat_vst_batch", "mixhvg"]
@@ -265,7 +269,8 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: api-0.8.0
+          commit: main
+          #commit: 23e4b71
           entrypoint: select
         parameters:
           - backend: memory
@@ -371,7 +376,8 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: api-0.8.0
+          commit: main
+          #commit: 23e4b71
           entrypoint: pca
         parameters:
           - solver: [irlba]
@@ -418,7 +424,8 @@ stages:
         software_environment: "rcppml"
         repository:
           url: https://github.com/omni-scrna/rcppml
-          commit: api-0.8.0
+          commit: main
+          #commit: cb4621c
           entrypoint: pca
         parameters:
           - solver: [lanczos, krylov]
@@ -440,7 +447,8 @@ stages:
         # TODO: Split nr_scanpy's two flavors into separate module ids to get the log one.
         repository:
           url: https://github.com/omni-scrna/rcppml
-          commit: api-0.8.0
+          commit: main
+          #commit: cb4621c
           entrypoint: nmf
         parameters:
           - loss: [mse]
@@ -457,7 +465,8 @@ stages:
         software_environment: "rcppml"
         repository:
           url: https://github.com/omni-scrna/rcppml
-          commit: api-0.8.0
+          commit: main
+          #commit: cb4621c
           entrypoint: pca
         parameters:
           - solver: [lanczos, krylov]
@@ -472,7 +481,8 @@ stages:
         software_environment: "rcppml"
         repository:
           url: https://github.com/omni-scrna/rcppml
-          commit: api-0.8.0
+          commit: main
+          #commit: cb4621c
           entrypoint: nmf
         parameters:
           - loss: [mse]
@@ -532,14 +542,16 @@ stages:
         software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: api-0.8.0
+          commit: main
+          #commit: 4756ab8
           entrypoint: embedding-r
       - id: em_metrics_py
         name: "Embedding metrics in python (scikit-learn)"
         software_environment: "metrics_py"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: api-0.8.0
+          commit: main
+          #commit: 4756ab8
           entrypoint: embedding-py
 
   - id: NNG
@@ -604,7 +616,8 @@ stages:
         software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: api-0.8.0
+          commit: main
+          #commit: 4756ab8
           entrypoint: graph-r
 
   - id: GEOM_M
@@ -623,7 +636,8 @@ stages:
         software_environment: "metrics_py"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: api-0.8.0
+          commit: main
+          #commit: 4756ab8
           entrypoint: geometry-py
 
   - id: CLUST
@@ -651,7 +665,8 @@ stages:
         software_environment: "seurat"
         repository:
           url: https://github.com/omni-scrna/seurat
-          commit: api-0.8.0
+          commit: main
+          #commit: 835dd0e
           entrypoint: cluster
         parameters:
           - resolution: [0.5, 1.0]
@@ -671,7 +686,8 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: api-0.8.0
+          commit: main
+          #commit: 23e4b71
           entrypoint: cluster
         parameters:
           - flavor: ["leiden_modularity", "leiden_cpm", "multilevel"]
@@ -682,7 +698,8 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: api-0.8.0
+          commit: main
+          #commit: 23e4b71
           entrypoint: cluster
         parameters:
           - flavor: ["walktrap"]
@@ -728,7 +745,8 @@ stages:
         software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: api-0.8.0
+          commit: main
+          #commit: 4756ab8
           entrypoint: cluster-r
 
   - id: INTG8
@@ -762,7 +780,8 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/seurat
-          commit: api-0.8.0
+          commit: main
+          #commit: 835dd0e
           entrypoint: integrate
         parameters:
           - method: [rpca]
@@ -798,7 +817,8 @@ stages:
         software_environment: "metrics_integration_r"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: api-0.8.0
+          commit: main
+          #commit: 4756ab8
           entrypoint: integration-r
         parameters:
           - k: 20 # knn size for CellMixS cms/entropy/isi (evalIntegration)
@@ -811,7 +831,8 @@ stages:
         software_environment: "metrics_scib"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: api-0.8.0
+          commit: main
+          #commit: 4756ab8
           entrypoint: integration-py
         parameters:
           - n_neighbors: 90 # knn graph size for clisi_knn (pynndescent)
@@ -940,7 +961,8 @@ stages:
         software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: api-0.8.0
+          commit: main
+          #commit: 4756ab8
           entrypoint: annotation-r
 
   - id: CNTFCT
@@ -1042,7 +1064,8 @@ stages:
         software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: api-0.8.0
+          commit: main
+          #commit: 4756ab8
           entrypoint: normalization-r
 
   # PCA_M: every PCA arm vs pc_exact on the same input matrix.
@@ -1063,7 +1086,8 @@ stages:
         software_environment: "metrics_py"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: api-0.8.0
+          commit: main
+          #commit: 4756ab8
           entrypoint: pca-gather
         parameters:
           - reference_module: pc_exact
@@ -1083,7 +1107,8 @@ stages:
         software_environment: "metrics_py"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: api-0.8.0
+          commit: main
+          #commit: 4756ab8
           entrypoint: pca-results
 
   - id: REPORT_PCA
@@ -1099,5 +1124,6 @@ stages:
         software_environment: "metrics_report"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: api-0.8.0
+          commit: main
+          #commit: 4756ab8
           entrypoint: pca-report
