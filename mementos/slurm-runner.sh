@@ -78,7 +78,7 @@ mkdir -p logs
 #ob run benchmark_conda.yaml --unpinned -c 40 --filter filters/metrics-all.yaml --continue-on-error 
 #ob run benchmark_conda.yaml --unpinned -c 20 --continue-on-error
 #ob run benchmark_conda.yaml --unpinned -c 20 --until CLUST --filter filters/bixverse.yaml
-ob run benchmark_conda.yaml --unpinned -c 20 --filter filters/7-integrate.yaml
+#ob run benchmark_conda.yaml --unpinned -c 20 --filter filters/7-integrate.yaml
 ob run benchmark_conda.yaml --unpinned -c 20 --filter filters/sklearn.yaml
 #ob run benchmark_conda.yaml --unpinned -c 20 --filter filters/scvi.yaml
 #ob run benchmark_conda.yaml --unpinned -c 20 --until DATA
