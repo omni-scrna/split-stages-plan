@@ -775,7 +775,7 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/7-integrate-py
-          commit: e005eb5
+          commit: api-0.8.0
           entrypoint: scanorama
         parameters:
           - knn: [20]
@@ -870,7 +870,7 @@ stages:
         software_environment: "py_conda" # TODO: should we update this env?
         repository:
           url: https://github.com/omni-scrna/clustering-py
-          commit: 8b6a00a
+          commit: api-0.8.0
           entrypoint: cluster
         parameters:
           - min_samples: [10, 30, 50]
@@ -923,7 +923,7 @@ stages:
         software_environment: annotate
         repository:
           url: https://github.com/omni-scrna/9-annotate
-          commit: 439981c
+          commit: api-0.8.0
         parameters:
           - reference: ["HumanPrimaryCellAtlasData", "BlueprintEncodeData"]
 
@@ -961,7 +961,7 @@ stages:
         software_environment: count-factor
         repository:
           url: https://github.com/omni-scrna/count-factor
-          commit: ec9badb
+          commit: api-0.8.0
         parameters:
           - factorization_type: ["newwave", "scgbm", "glmpca"]
             n_dim: 4
@@ -1024,7 +1024,7 @@ stages:
         requires_capabilities: [gpu]
         repository:
           url: https://github.com/omni-scrna/omni-sclens
-          commit: a8856f5
+          commit: api-0.8.0
           entrypoint: pca
         parameters:
           - random_seed: 42
