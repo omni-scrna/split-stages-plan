@@ -1,4 +1,4 @@
-# runs the sklearn module (ISOMAP: dr_isomap) on be1, over one FILT/NORM/FEAT stream
+# runs the sklearn modules (PCA: pc_sklearn, ISOMAP: dr_isomap) on be1, over one FILT/NORM/FEAT stream
 # Usage: ob run benchmark_conda.yaml --filter filters/sklearn.yaml
 # 44d965bf = d_integration's be1 combo; it changes if that parameter set changes.
 picks:
@@ -6,4 +6,5 @@ picks:
   FILT: {fi_scrapper: first}
   NORM: {nr_scrapper: first}
   FEAT: {fe_scrapper: first}
+  PCA: {pc_sklearn: all}
   ISOMAP: {dr_isomap: all}
