@@ -10,7 +10,7 @@
 
 # --- Time & partition ---
 #SBATCH --time=12:00:00              # Max wall time (HH:MM:SS)
-#SBATCH --partition=main             # Partition/queue name
+#SBATCH --partition=rolandgarros     # Partition/queue name
 
 # --- CPUs & memory ---
 #SBATCH --nodes=1                    # Number of nodes
@@ -20,7 +20,7 @@
 # --mem-per-cpu=4G                   # Alternative: memory per CPU core
 
 # --- GPUs (comment out if not needed) ---
-#SBATCH --gpus 1                     # Number of GPUs (e.g. gpu:1, gpu:a100:2)
+# #SBATCH --gpus 1                     # Number of GPUs (e.g. gpu:1, gpu:a100:2)
 # #SBATCH --constraint=L4              # Specific GPU type (cluster-dependent)
 
 # --- Notifications (optional) ---
@@ -74,11 +74,11 @@ mkdir -p logs
 # ==============================================================================
 
 # Example: run a script
-ob run benchmark_conda.yaml --unpinned -c 40 --filter filters/metrics-all.yaml --continue-on-error 
+#ob run benchmark_conda.yaml --unpinned -c 40 --filter filters/metrics-all.yaml --continue-on-error 
 #ob run benchmark_conda.yaml --unpinned -c 20 --continue-on-error
 #ob run benchmark_conda.yaml --unpinned -c 20 --until CLUST --filter filters/bixverse.yaml
-#ob run benchmark_conda.yaml --unpinned -c 20 --until INTG8 --filter filters/seurat.yaml
-#ob run benchmark_conda.yaml --unpinned -c 20 --until CLUST --filter filters/scrapper.yaml
+ob run benchmark_conda.yaml --unpinned -c 20 --until INTG8 --filter filters/seurat.yaml
+ob run benchmark_conda.yaml --unpinned -c 20 --until CLUST --filter filters/scrapper.yaml
 #ob run benchmark_conda.yaml --unpinned -c 20 --until DATA
 #ob run benchmark_conda.yaml --unpinned -c 20 --filter filters/until-pca-gpu.yaml
 #ob run benchmark_conda.yaml --unpinned -c 20 --until CLUST --filter filters/until-clust-cpu.yaml
