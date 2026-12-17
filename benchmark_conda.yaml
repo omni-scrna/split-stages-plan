@@ -294,7 +294,8 @@ stages:
         software_environment: "sam"
         repository:
           url: https://github.com/omni-scrna/sam
-          commit: api-0.8.0
+          commit: main
+          #commit: fa4baa2
           entrypoint: select
         parameters:
           - number_selected: 2000
@@ -424,7 +425,8 @@ stages:
         software_environment: "sklearn"
         repository:
           url: https://github.com/omni-scrna/sklearn
-          commit: api-0.8.0
+          commit: main
+          #commit: b8e1719
           entrypoint: pca
         parameters:
           - solver: arpack
@@ -534,7 +536,8 @@ stages:
         software_environment: "sklearn"
         repository:
           url: https://github.com/omni-scrna/sklearn
-          commit: api-0.8.0
+          commit: main
+          #commit: b8e1719
           entrypoint: isomap
         parameters:
           - n_neighbors: [30]
@@ -796,7 +799,8 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/7-integrate
-          commit: api-0.8.0
+          commit: main
+          #commit: 03bacd6
           entrypoint: harmony-r
         parameters:
           - theta: [0.1, 2]
@@ -822,7 +826,8 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/7-integrate-py
-          commit: api-0.8.0
+          commit: main
+          #commit: fe71829
           entrypoint: scanorama
         parameters:
           - knn: [20]
@@ -919,7 +924,8 @@ stages:
         software_environment: "py_conda" # TODO: should we update this env?
         repository:
           url: https://github.com/omni-scrna/clustering-py
-          commit: api-0.8.0
+          commit: main
+          #commit: 98a49c1
           entrypoint: cluster
         parameters:
           - min_samples: [10, 30, 50]
@@ -972,7 +978,8 @@ stages:
         software_environment: annotate
         repository:
           url: https://github.com/omni-scrna/9-annotate
-          commit: api-0.8.0
+          commit: main
+          #commit: 439981c
         parameters:
           - reference: ["HumanPrimaryCellAtlasData", "BlueprintEncodeData"]
 
@@ -1011,7 +1018,8 @@ stages:
         software_environment: count-factor
         repository:
           url: https://github.com/omni-scrna/count-factor
-          commit: api-0.8.0
+          commit: main
+          #commit: d55ab05
         parameters:
           - factorization_type: ["newwave", "scgbm", "glmpca"]
             n_dim: 4
@@ -1044,7 +1052,8 @@ stages:
         software_environment: "bipca"
         repository:
           url: https://github.com/omni-scrna/bipca
-          commit: api-0.8.0
+          commit: main
+          #commit: 09dbe9a
           entrypoint: pca
         parameters:
           - random_seed: 42
@@ -1056,7 +1065,8 @@ stages:
         software_environment: "scvi"
         repository:
           url: https://github.com/omni-scrna/scvi
-          commit: api-0.8.0
+          commit: main
+          #commit: 5a99dab
           entrypoint: dimred
         parameters:
           - n_top_genes: 2000
@@ -1074,7 +1084,8 @@ stages:
         requires_capabilities: [gpu]
         repository:
           url: https://github.com/omni-scrna/omni-sclens
-          commit: api-0.8.0
+          commit: main
+          #commit: a8856f5
           entrypoint: pca
         parameters:
           - random_seed: 42
