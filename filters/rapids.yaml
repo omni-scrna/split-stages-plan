@@ -1,4 +1,4 @@
-# runs all scrapper modules + all of DATA
+# runs only the rapids modules (PCA, NNG, CLUST, CLUST_E) + all of DATA; FILT/NORM/FEAT use scrapper since rapids has no module there
 picks:
   DATA: {'*': all}
   FILT: {fi_scrapper: all}
