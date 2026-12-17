@@ -74,7 +74,7 @@ mkdir -p logs
 # ==============================================================================
 
 # Example: run a script
-ob run benchmark_conda.yaml --unpinned -c 40 --filter filters/metrics-all.yaml
+ob run benchmark_conda.yaml --unpinned -c 40 --filter filters/metrics-all.yaml --continue-on-error 
 #ob run benchmark_conda.yaml --unpinned -c 20 --continue-on-error
 #ob run benchmark_conda.yaml --unpinned -c 20 --until CLUST --filter filters/bixverse.yaml
 #ob run benchmark_conda.yaml --unpinned -c 20 --until INTG8 --filter filters/seurat.yaml

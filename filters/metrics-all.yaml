@@ -28,15 +28,15 @@ picks:
   INTG8: {in_harmony: first}
   NNG_C: {nn_scanpy_c: first}
   CLUST_C: {cl_scanpy_c: first}
-  ANNO: {an_singler: first}
+  #ANNO: {an_singler: first}
   # metrics: every module
   EMBED_M: {'*': all}
   NORM_M: {'*': all}
   PCA_M: {'*': all}
   PCA_RESULTS: {'*': all}
-  REPORT_PCA: {'*': all}
+  #REPORT_PCA: {'*': all}
   GRAPH_M: {'*': all}
   GEOM_M: {'*': all}
   CLUST_M: {'*': all}
   INTG8_M: {'*': all}
-  ANNO_M: {'*': all}
+  #ANNO_M: {'*': all}
