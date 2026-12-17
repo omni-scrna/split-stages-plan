@@ -45,7 +45,7 @@ echo "=============================================="
 # Slurm jobs often start with a bare environment, so we source conda explicitly.
 # Adjust the path below to match your conda/mamba installation.
 
-CONDA_ENV="omni-dev"                   # <-- set your environment name here
+CONDA_ENV="omni8"                   # <-- set your environment name here
 
 # Try common conda installation paths; adjust if yours differs
 CONDA_BASE="$HOME/miniforge3"
