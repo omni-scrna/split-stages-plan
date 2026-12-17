@@ -15,7 +15,7 @@
 # --- CPUs & memory ---
 #SBATCH --nodes=1                    # Number of nodes
 #SBATCH --ntasks=1                   # Number of tasks (MPI ranks)
-#SBATCH --cpus-per-task=20           # CPU cores per task
+#SBATCH --cpus-per-task=40           # CPU cores per task
 #SBATCH --mem=100G                    # Total memory per node (e.g. 8G, 32G)
 # --mem-per-cpu=4G                   # Alternative: memory per CPU core
 
@@ -74,8 +74,9 @@ mkdir -p logs
 # ==============================================================================
 
 # Example: run a script
+ob run benchmark_conda.yaml --unpinned -c 40 --filter filters/metrics-all.yaml
 #ob run benchmark_conda.yaml --unpinned -c 20 --continue-on-error
-ob run benchmark_conda.yaml --unpinned -c 20 --until CLUST --filter filters/bixverse.yaml
+#ob run benchmark_conda.yaml --unpinned -c 20 --until CLUST --filter filters/bixverse.yaml
 #ob run benchmark_conda.yaml --unpinned -c 20 --until INTG8 --filter filters/seurat.yaml
 #ob run benchmark_conda.yaml --unpinned -c 20 --until CLUST --filter filters/scrapper.yaml
 #ob run benchmark_conda.yaml --unpinned -c 20 --until DATA
