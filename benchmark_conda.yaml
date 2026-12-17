@@ -89,9 +89,9 @@ software_environments:
   scvi:
     name: scvi-tools (CPU)
     conda: envs/scvi.yml
-  sclens:
-    name: scLENS (julia + denet from almost-conductor; Julia deps via Pkg on first run)
-    conda: envs/sclens.yml
+#  sclens:
+#    name: scLENS (julia + denet from almost-conductor; Julia deps via Pkg on first run)
+#    conda: envs/sclens.yml
 
 stages:
   - id: DATA
@@ -1074,27 +1074,29 @@ stages:
             max_epochs: 400
             random_seed: 42
             permutation_seed: 0
-      # scLENS (Kim et al. 2024, Nat Commun): L1 + log normalization, an RMT cut
-      # against a shuffled null, then a perturbation test on what survives, so k
-      # is derived. Every FILT gene; drops genes in < 15 cells, never cells.
-      # GPU-only: upstream crashes on CPU when cells > genes.
-      - id: rd_sclens
-        name: "scLENS RMT signal detection (GPU)"
-        software_environment: "sclens"
-        requires_capabilities: [gpu]
-        repository:
-          url: https://github.com/omni-scrna/omni-sclens
-          commit: api-0.8.0
-          entrypoint: pca
-        # api 0.8: no defaults in the module; these are scLENS's own defaults
-        parameters:
-          - random_seed: 42
-            device: gpu
-            signals: robust
-            min_cells_per_gene: 15
-            th: 60
-            n_perturb: 20
-            p_step: 0.001
+
+#      MR Dec 17 2026: parking this until later
+#      # scLENS (Kim et al. 2024, Nat Commun): L1 + log normalization, an RMT cut
+#      # against a shuffled null, then a perturbation test on what survives, so k
+#      # is derived. Every FILT gene; drops genes in < 15 cells, never cells.
+#      # GPU-only: upstream crashes on CPU when cells > genes.
+#      - id: rd_sclens
+#        name: "scLENS RMT signal detection (GPU)"
+#        software_environment: "sclens"
+#        requires_capabilities: [gpu]
+#        repository:
+#          url: https://github.com/omni-scrna/omni-sclens
+#          commit: api-0.8.0
+#          entrypoint: pca
+#        # api 0.8: no defaults in the module; these are scLENS's own defaults
+#        parameters:
+#          - random_seed: 42
+#            device: gpu
+#            signals: robust
+#            min_cells_per_gene: 15
+#            th: 60
+#            n_perturb: 20
+#            p_step: 0.001
 
   - id: NORM_M
     inputs:
