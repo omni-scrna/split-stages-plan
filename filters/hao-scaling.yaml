@@ -1,8 +1,10 @@
-# Hao 2021 scaling series (10k, 20k, 50k, 100k cells) through PCA, for runtime
-# vs. dataset size. First parameter combo of every FILT/NORM/FEAT module and of
-# every CPU PCA arm. NORM is not optional: FEAT reads normalized_h5.
-# --filter skips requires_capabilities pruning, so the GPU arms (pc_rapids,
-# pc_rcppml_gpu, pc_rcppml_nmf_gpu) are left out by name.
+# Hao 2021 scaling series (10k, 20k, 50k, 100k cells): every NORM and FEAT
+# method, every parameter set, for runtime vs. dataset size. Stops at FEAT.
+# Per size: 4 NORM (nr_scrapper, nr_scanpy x2 flavors, nr_seurat) and 28 FEAT
+# (7 FEAT variants on each NORM). Picks are crossed per stage and cannot
+# follow a lineage, so PCA lives in hao-scaling-pca.yaml (one NORM/FEAT path,
+# every PCA arm) to avoid 4 x 7 x 7 PCA jobs per size. Run both into the same
+# out/: the shared DATA/FILT/NORM/FEAT nodes are computed once.
 # Usage: ob run benchmark_conda.yaml --filter filters/hao-scaling.yaml -- --resources mem_mb=<MB the machine can spare>
 #   (each DATA job reads all 161k cells before subsampling: budget ~16-32 GB)
 picks:
@@ -12,17 +14,5 @@ picks:
     d_hao2021_50k: all
     d_hao2021_100k: all
   FILT: {'*': first}
-  NORM: {'*': first}
-  FEAT: {'*': first}
-  PCA:
-    pc_bixverse: first
-    pc_scanpy: first
-    pc_exact: first
-    pc_scrapper: first
-    pc_sklearn: first
-    pc_rcppml: first
-    pc_rcppml_nmf: first
-  # gathers: cutting every producer of a gathered id fails the DAG, so keep them
-  PCA_M: {'*': all}
-  PCA_RESULTS: {'*': all}
-  REPORT_PCA: {'*': all}
+  NORM: {'*': all}
+  FEAT: {'*': all}
