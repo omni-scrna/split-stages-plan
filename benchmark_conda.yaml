@@ -171,7 +171,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/1-data
-          commit: add-hao
+          commit: add-hao2021
         parameters:
           - dataset_name: "hao2021_10000"
             batch_var: donor
@@ -183,7 +183,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/1-data
-          commit: add-hao
+          commit: add-hao2021
         parameters:
           - dataset_name: "hao2021_20000"
             batch_var: donor
@@ -195,7 +195,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/1-data
-          commit: add-hao
+          commit: add-hao2021
         parameters:
           - dataset_name: "hao2021_50000"
             batch_var: donor
@@ -207,7 +207,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/1-data
-          commit: add-hao
+          commit: add-hao2021
         parameters:
           - dataset_name: "hao2021_100000"
             batch_var: donor
