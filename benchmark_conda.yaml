@@ -163,6 +163,56 @@ stages:
             batch_var: species
             labels_var: celltype
             sample_var: species
+      # Hao 2021 scaling series (GSE164378, raw 3' counts): one module per size,
+      # nested subsamples (each smaller set is contained in the larger ones).
+      - id: d_hao2021_10k
+        provides: { runs_feat: "yes", runs_pca: "yes", runs_intg8: "yes" }
+        name: "Hao 2021 PBMC 3' RNA, 10000 cells (scaling series)"
+        software_environment: r_conda
+        repository:
+          url: https://github.com/omni-scrna/1-data
+          commit: add-hao
+        parameters:
+          - dataset_name: "hao2021_10000"
+            batch_var: donor
+            labels_var: clusters.truth
+            sample_var: donor
+      - id: d_hao2021_20k
+        provides: { runs_feat: "yes", runs_pca: "yes", runs_intg8: "yes" }
+        name: "Hao 2021 PBMC 3' RNA, 20000 cells (scaling series)"
+        software_environment: r_conda
+        repository:
+          url: https://github.com/omni-scrna/1-data
+          commit: add-hao
+        parameters:
+          - dataset_name: "hao2021_20000"
+            batch_var: donor
+            labels_var: clusters.truth
+            sample_var: donor
+      - id: d_hao2021_50k
+        provides: { runs_feat: "yes", runs_pca: "yes", runs_intg8: "yes" }
+        name: "Hao 2021 PBMC 3' RNA, 50000 cells (scaling series)"
+        software_environment: r_conda
+        repository:
+          url: https://github.com/omni-scrna/1-data
+          commit: add-hao
+        parameters:
+          - dataset_name: "hao2021_50000"
+            batch_var: donor
+            labels_var: clusters.truth
+            sample_var: donor
+      - id: d_hao2021_100k
+        provides: { runs_feat: "yes", runs_pca: "yes", runs_intg8: "yes" }
+        name: "Hao 2021 PBMC 3' RNA, 100000 cells (scaling series)"
+        software_environment: r_conda
+        repository:
+          url: https://github.com/omni-scrna/1-data
+          commit: add-hao
+        parameters:
+          - dataset_name: "hao2021_100000"
+            batch_var: donor
+            labels_var: clusters.truth
+            sample_var: donor
 
   - id: FILT
     inputs:
