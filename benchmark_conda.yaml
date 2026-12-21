@@ -115,7 +115,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/1-data
-          commit: main
+          commit: e20e78f
         parameters:
           - dataset_name: "be1"
             batch_var: Sample
@@ -131,7 +131,7 @@ stages:
         software_environment: r_conda
         repository:
           url: https://github.com/omni-scrna/1-data
-          commit: main
+          commit: e20e78f
         parameters:
           - dataset_name: "sc-mix"
             batch_var: null
@@ -144,7 +144,7 @@ stages:
         repository:
           url: https://github.com/omni-scrna/1-data
           #url: file:///home/mark/projects/omb/1-data
-          commit: main
+          commit: e20e78f
         parameters:
           - dataset_name: "be1-subset"
             batch_var: Sample
@@ -157,7 +157,7 @@ stages:
         repository:
           url: https://github.com/omni-scrna/1-data
           #url: file:///home/mark/projects/omb/1-data
-          commit: main
+          commit: e20e78f
         parameters:
           - dataset_name: "cb"
             batch_var: species
@@ -181,7 +181,7 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: main
+          commit: 23e4b71
           entrypoint: filter
         parameters:
           - backend: memory
@@ -205,7 +205,7 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: main
+          commit: 23e4b71
           entrypoint: normalize
         parameters:
           - backend: memory
@@ -214,7 +214,7 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: main
+          commit: 9f2b818
           entrypoint: normalize
         parameters:
           - flavor: ["log1pCP10k", "analyticalPearsonResiduals"]
@@ -223,7 +223,7 @@ stages:
         software_environment: "seurat"
         repository:
           url: https://github.com/omni-scrna/seurat
-          commit: main
+          commit: 835dd0e
           entrypoint: normalize
         parameters:
           - flavor: ["sctransformv2"]
@@ -249,7 +249,7 @@ stages:
         software_environment: "seurat"
         repository:
           url: https://github.com/omni-scrna/seurat
-          commit: main
+          commit: 835dd0e
           entrypoint: select
         parameters:
           - selection_type: ["seurat_vst", "seurat_vst_batch", "mixhvg"]
@@ -260,7 +260,7 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: main
+          commit: 23e4b71
           entrypoint: select
         parameters:
           - backend: memory
@@ -271,7 +271,7 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: main
+          commit: 9f2b818
           entrypoint: feat-select
         parameters:
           - flavor: ["pearson_residuals", "scanpy_seurat_v3"]
@@ -283,7 +283,7 @@ stages:
         software_environment: "sam"
         repository:
           url: https://github.com/omni-scrna/sam
-          commit: main
+          commit: fa4baa2
           entrypoint: select
         parameters:
           - number_selected: 2000
@@ -311,7 +311,7 @@ stages:
         software_environment: "bixverse"
         repository:
           url: https://github.com/omni-scrna/bixverse
-          commit: main
+          commit: 622bb4b
           entrypoint: pca
         parameters:
           - n_components: 50
@@ -324,7 +324,7 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: main
+          commit: 9f2b818
           entrypoint: pca
         parameters:
           - solver: [arpack]
@@ -347,7 +347,7 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: main
+          commit: 9f2b818
           entrypoint: pca
         parameters:
           - solver: full
@@ -362,7 +362,7 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: main
+          commit: 23e4b71
           entrypoint: pca
         parameters:
           - solver: [irlba]
@@ -381,7 +381,7 @@ stages:
         requires_capabilities: [gpu]
         repository:
           url: https://github.com/omni-scrna/rapids-singlecell
-          commit: main
+          commit: ee6c825
           entrypoint: pca
         parameters:
           - solver: covariance-eigh
@@ -408,7 +408,7 @@ stages:
         software_environment: "sklearn"
         repository:
           url: https://github.com/omni-scrna/sklearn
-          commit: main
+          commit: b8e1719
           entrypoint: pca
         parameters:
           - solver: arpack
@@ -436,7 +436,7 @@ stages:
         software_environment: "rcppml"
         repository:
           url: https://github.com/omni-scrna/rcppml
-          commit: main
+          commit: cb4621c
           entrypoint: pca
         parameters:
           - solver: [lanczos, krylov]
@@ -458,7 +458,7 @@ stages:
         # TODO: Split nr_scanpy's two flavors into separate module ids to get the log one.
         repository:
           url: https://github.com/omni-scrna/rcppml
-          commit: main
+          commit: cb4621c
           entrypoint: nmf
         parameters:
           - loss: [mse]
@@ -475,7 +475,7 @@ stages:
         software_environment: "rcppml"
         repository:
           url: https://github.com/omni-scrna/rcppml
-          commit: main
+          commit: cb4621c
           entrypoint: pca
         parameters:
           - solver: [lanczos, krylov]
@@ -490,7 +490,7 @@ stages:
         software_environment: "rcppml"
         repository:
           url: https://github.com/omni-scrna/rcppml
-          commit: main
+          commit: cb4621c
           entrypoint: nmf
         parameters:
           - loss: [mse]
@@ -514,7 +514,7 @@ stages:
         software_environment: "sklearn"
         repository:
           url: https://github.com/omni-scrna/sklearn
-          commit: main
+          commit: b8e1719
           entrypoint: isomap
         parameters:
           - n_neighbors: [30]
@@ -550,14 +550,14 @@ stages:
         software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: main
+          commit: 4756ab8
           entrypoint: embedding-r
       - id: em_metrics_py
         name: "Embedding metrics in python (scikit-learn)"
         software_environment: "metrics_py"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: main
+          commit: 4756ab8
           entrypoint: embedding-py
 
   - id: NNG
@@ -574,7 +574,7 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: main
+          commit: 9f2b818
           entrypoint: knn
         parameters:
           - n_neighbors: 15
@@ -586,7 +586,7 @@ stages:
         software_environment: "bixverse"
         repository:
           url: https://github.com/omni-scrna/bixverse
-          commit: main
+          commit: 622bb4b
           entrypoint: knn
         parameters:
           - n_neighbors: 15
@@ -597,7 +597,7 @@ stages:
         requires_capabilities: [gpu]
         repository:
           url: https://github.com/omni-scrna/rapids-singlecell
-          commit: main
+          commit: ee6c825
           entrypoint: knn
         parameters:
           # rsc.pp.neighbors at the cuVS default
@@ -619,7 +619,7 @@ stages:
         software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: main
+          commit: 4756ab8
           entrypoint: graph-r
 
   - id: GEOM_M
@@ -638,7 +638,7 @@ stages:
         software_environment: "metrics_py"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: main
+          commit: 4756ab8
           entrypoint: geometry-py
 
   - id: CLUST
@@ -653,7 +653,7 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: main
+          commit: 9f2b818
           entrypoint: cluster
         parameters:
           - flavor: ["igraph", "leidenalg"]
@@ -665,7 +665,7 @@ stages:
         software_environment: "seurat"
         repository:
           url: https://github.com/omni-scrna/seurat
-          commit: main
+          commit: 835dd0e
           entrypoint: cluster
         parameters:
           - resolution: [0.5, 1.0]
@@ -685,7 +685,7 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: main
+          commit: 23e4b71
           entrypoint: cluster
         parameters:
           - flavor: ["leiden_modularity", "leiden_cpm", "multilevel"]
@@ -696,7 +696,7 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: main
+          commit: 23e4b71
           entrypoint: cluster
         parameters:
           - flavor: ["walktrap"]
@@ -706,7 +706,7 @@ stages:
         software_environment: "bixverse"
         repository:
           url: https://github.com/omni-scrna/bixverse
-          commit: main
+          commit: 622bb4b
           entrypoint: cluster
         parameters:
           - resolution: [0.5, 1.0]
@@ -717,7 +717,7 @@ stages:
         requires_capabilities: [gpu]
         repository:
           url: https://github.com/omni-scrna/rapids-singlecell
-          commit: main
+          commit: ee6c825
           entrypoint: cluster
         parameters:
           - flavor: "leiden"
@@ -740,7 +740,7 @@ stages:
         software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: main
+          commit: 4756ab8
           entrypoint: cluster-r
 
   - id: INTG8
@@ -762,7 +762,7 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/7-integrate
-          commit: main
+          commit: 03bacd6
           entrypoint: harmony-r
         parameters:
           - theta: [0.1, 2]
@@ -774,7 +774,7 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/seurat
-          commit: main
+          commit: 835dd0e
           entrypoint: integrate
         parameters:
           - method: [rpca]
@@ -787,7 +787,7 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/7-integrate-py
-          commit: main
+          commit: 7658baa
           entrypoint: scanorama
         parameters:
           - knn: [20]
@@ -810,7 +810,7 @@ stages:
         software_environment: "metrics_integration_r"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: main
+          commit: 4756ab8
           entrypoint: integration-r
         parameters:
           - k: 20 # knn size for CellMixS cms/entropy/isi (evalIntegration)
@@ -823,7 +823,7 @@ stages:
         software_environment: "metrics_scib"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: main
+          commit: 4756ab8
           entrypoint: integration-py
         parameters:
           - n_neighbors: 90 # knn graph size for clisi_knn (pynndescent)
@@ -841,7 +841,7 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: main
+          commit: 9f2b818
           entrypoint: knn
         parameters:
           - n_neighbors: 15
@@ -860,7 +860,7 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: main
+          commit: 9f2b818
           entrypoint: cluster
         parameters:
           - flavor: ["igraph", "leidenalg"]
@@ -880,7 +880,7 @@ stages:
         software_environment: "py_conda" # TODO: should we update this env?
         repository:
           url: https://github.com/omni-scrna/clustering-py
-          commit: main
+          commit: 55de2e7
           entrypoint: cluster
         parameters:
           - min_samples: [10, 30, 50]
@@ -901,7 +901,7 @@ stages:
         requires_capabilities: [gpu]
         repository:
           url: https://github.com/omni-scrna/rapids-singlecell
-          commit: main
+          commit: ee6c825
           entrypoint: cluster_embedding
         parameters:
           - flavor: "kmeans"
@@ -932,7 +932,7 @@ stages:
         software_environment: annotate
         repository:
           url: https://github.com/omni-scrna/9-annotate
-          commit: main
+          commit: 80ac4fe
         parameters:
           - reference: ["HumanPrimaryCellAtlasData", "BlueprintEncodeData"]
 
@@ -949,7 +949,7 @@ stages:
         software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: main
+          commit: 4756ab8
           entrypoint: annotation-r
 
   - id: CNTFCT
@@ -970,7 +970,7 @@ stages:
         software_environment: count-factor
         repository:
           url: https://github.com/omni-scrna/count-factor
-          commit: main
+          commit: 60d8948
         parameters:
           - factorization_type: ["newwave", "scgbm", "glmpca"]
             n_dim: 4
@@ -1003,7 +1003,7 @@ stages:
         software_environment: "bipca"
         repository:
           url: https://github.com/omni-scrna/bipca
-          commit: main
+          commit: e793105
           entrypoint: pca
         # api 0.8: no defaults in the module, so its former defaults are spelled out
         parameters:
@@ -1020,7 +1020,7 @@ stages:
         software_environment: "scvi"
         repository:
           url: https://github.com/omni-scrna/scvi
-          commit: main
+          commit: 5a99dab
           entrypoint: dimred
         parameters:
           - n_top_genes: 2000
@@ -1065,7 +1065,7 @@ stages:
         software_environment: "metrics_r"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: main
+          commit: 4756ab8
           entrypoint: normalization-r
 
   # PCA_M: every PCA arm vs pc_exact on the same input matrix.
@@ -1086,7 +1086,7 @@ stages:
         software_environment: "metrics_py"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: main
+          commit: 4756ab8
           entrypoint: pca-gather
         parameters:
           - reference_module: pc_exact
@@ -1106,7 +1106,7 @@ stages:
         software_environment: "metrics_py"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: main
+          commit: 4756ab8
           entrypoint: pca-results
 
   - id: REPORT_PCA
@@ -1122,5 +1122,5 @@ stages:
         software_environment: "metrics_report"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: main
+          commit: 4756ab8
           entrypoint: pca-report
