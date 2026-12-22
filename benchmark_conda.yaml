@@ -550,11 +550,9 @@ stages:
         requires: { low_mem: "yes" }
         name: "randomly RMT dimensionality reduction"
         software_environment: "randomly"
-        exclude:
-          - d_pca
         repository:
           url: https://github.com/omni-scrna/omni-randomly
-          commit: eb859d9
+          commit: b3bfd5c
           entrypoint: ndimr
         parameters:
           - random_seed: 42
@@ -564,11 +562,9 @@ stages:
         name: "randomly RMT dimensionality reduction (cupy eigh)"
         software_environment: "randomly_gpu"
         requires_capabilities: [gpu]
-        exclude:
-          - d_pca
         repository:
           url: https://github.com/omni-scrna/omni-randomly
-          commit: eb859d9
+          commit: b3bfd5c
           entrypoint: ndimr
         parameters:
           - random_seed: 42
