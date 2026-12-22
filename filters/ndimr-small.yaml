@@ -1,0 +1,12 @@
+# NDIMR on the real small datasets: every DATA module labelled low_mem (<= 10k
+# cells), first FILT and NORM combo per module, then randomly on every NORM arm.
+# No fixture swap needed; for the be1 fixture use filters/ndimr.yaml.
+# CPU arm only: --filter skips capability pruning, so nd_randomly_gpu is left out
+# by name; add `nd_randomly_gpu: all` on a CUDA host.
+# Keep DATA in step with the low_mem labels in benchmark_conda.yaml.
+# Usage: ob run benchmark_conda.yaml --filter filters/ndimr-small.yaml
+picks:
+  DATA: {d_pca: all, d_feat_sel: all, d_annotation: all}
+  FILT: {'*': first}
+  NORM: {'*': first}
+  NDIMR: {nd_randomly: all}
