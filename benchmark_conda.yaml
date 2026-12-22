@@ -299,10 +299,10 @@ stages:
         software_environment: "seurat"
         repository:
           url: https://github.com/omni-scrna/seurat
-          commit: 835dd0e
+          commit: harmonize-params  # seurat: selection_type/method -> flavor; pin after merge
           entrypoint: select
         parameters:
-          - selection_type: ["seurat_vst", "seurat_vst_batch", "mixhvg"]
+          - flavor: ["seurat_vst", "seurat_vst_batch", "mixhvg"]
             number_selected: 2000
       - id: fe_scrapper
         requires: { runs_feat: "yes" }
@@ -842,10 +842,10 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/seurat
-          commit: 835dd0e
+          commit: harmonize-params  # seurat: selection_type/method -> flavor; pin after merge
           entrypoint: integrate
         parameters:
-          - method: [rpca]
+          - flavor: [rpca]
             k_anchor: [5, 20]
       - id: in_scanorama
         requires: { runs_intg8: "yes" }
@@ -948,19 +948,19 @@ stages:
         software_environment: "py_conda" # TODO: should we update this env?
         repository:
           url: https://github.com/omni-scrna/clustering-py
-          commit: 55de2e7
+          commit: harmonize-params  # clustering-py: cluster_method xi -> flavor optics_xi; pin after merge
           entrypoint: cluster
         parameters:
           - min_samples: [10, 30, 50]
             algorithm: ["ball_tree", "kd_tree", "brute"]
             metric: ["euclidean", "manhattan"]
-            cluster_method: "xi"
+            flavor: "optics_xi"
             xi: 0.05
             random_seed: 42
           - min_samples: [10, 30, 50]
             algorithm: "brute"
             metric: "cosine"
-            cluster_method: "xi"
+            flavor: "optics_xi"
             xi: 0.05
             random_seed: 42
       - id: cl_rapids_embed
@@ -1038,9 +1038,9 @@ stages:
         software_environment: count-factor
         repository:
           url: https://github.com/omni-scrna/count-factor
-          commit: 60d8948
+          commit: harmonize-params  # count-factor: factorization_type -> flavor; pin after merge
         parameters:
-          - factorization_type: ["newwave", "scgbm", "glmpca"]
+          - flavor: ["newwave", "scgbm", "glmpca"]
             n_dim: 4
             random_seed: 42
 
