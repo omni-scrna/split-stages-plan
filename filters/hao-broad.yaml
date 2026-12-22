@@ -1,0 +1,56 @@
+# Hao 2021 scaling series (10k, 20k, 50k, 100k cells): every CPU module downstream
+# of the embedding, first parameter set each, for time/memory vs. dataset size.
+# One embedding (nr_scrapper -> fe_scrapper -> pc_scrapper) feeds everything, so
+# nothing is crossed with other PCA arms; that path is shared with
+# hao-scaling-pca.yaml and hao-scaling-intg8.yaml, so those nodes are reused.
+# Other embedding producers (ISOMAP, CNTFCT, RDIMR) are in hao-embed.yaml: picking
+# them here would rerun every stage below once per embedding (7x).
+#
+# Per size:   NNG 2 (scanpy, bixverse)   GRAPH_M 2   GEOM_M 2
+#             CLUST 10 (5 modules x 2 graphs)   CLUST_M 10
+#             CLUST_E 1 (optics_xi)   NORM_M 1   EMBED_M 2 (one gather per dataset)
+#             INTG8 3 (harmony, seurat rpca, scanorama) -> NNG_C 3 -> CLUST_C 3 -> INTG8_M 6
+#             ANNO 1 (SingleR, first reference) -> ANNO_M 1
+#   ~47 jobs per size, ~190 in all, on top of the shared DATA..PCA nodes.
+#
+# Left out: GPU modules (--filter skips capability pruning, so they are named
+# out: nn_rapids, cl_rapids, cl_rapids_embed); PCA_M (needs pc_exact, picked in
+# hao-scaling-pca.yaml).
+# Watch: EMBED_M declares 180 GB / 8 cores per job, so the --resources budget
+# must allow it or those jobs never schedule; cl_scrapper_walktrap is the
+# likeliest to run out of memory at 100k. Run with --continue-on-error so one
+# failure does not stop the rest.
+# Usage: ob run benchmark_conda.yaml --continue-on-error --filter filters/hao-broad.yaml -- --resources mem_mb=<MB the machine can spare>
+picks:
+  DATA:
+    d_hao2021_10k: all
+    d_hao2021_20k: all
+    d_hao2021_50k: all
+    d_hao2021_100k: all
+  FILT: {'*': first}
+  NORM: {nr_scrapper: first}
+  FEAT: {fe_scrapper: first}
+  PCA: {pc_scrapper: first}
+  # graph + clustering track
+  NNG: {nn_scanpy: first, nn_bixverse: first}
+  GRAPH_M: {'*': all}
+  GEOM_M: {'*': all}
+  CLUST:
+    cl_scanpy: first
+    cl_seurat: first
+    cl_scrapper: first
+    cl_scrapper_walktrap: first
+    cl_bixverse: first
+  CLUST_M: {'*': all}
+  CLUST_E: {cluster_optics: first}
+  # embedding-level metrics
+  NORM_M: {'*': all}
+  EMBED_M: {'*': all}
+  # integration track (donor as batch)
+  INTG8: {in_harmony: first, in_seurat: first, in_scanorama: first}
+  NNG_C: {'*': first}
+  CLUST_C: {'*': first}
+  INTG8_M: {'*': all}
+  # annotation track
+  ANNO: {an_singler: first}
+  ANNO_M: {'*': all}
