@@ -4,7 +4,7 @@ description: This benchmark lays out stages for each step of an scRNA-seq pipeli
 benchmarker: "Mark Robinson <mark.robinson@mls.uzh.ch>"
 
 # Benchmark configuration
-version: "0.2.0"
+version: "0.2.1"
 api_version: "0.8.0"
 
 provenance:
@@ -92,10 +92,20 @@ software_environments:
 #  sclens:
 #    name: scLENS (julia + denet from almost-conductor; Julia deps via Pkg on first run)
 #    conda: envs/sclens.yml
+  randomly:
+    name: randomly (RMT dimensionality reduction)
+    conda: envs/randomly.yml
+  randomly_gpu:
+    name: randomly GPU (cupy eigh; linux-64, CUDA 12)
+    conda: envs/randomly-gpu.yml
 
 stages:
   - id: DATA
-    provides: [runs_feat, runs_pca, runs_intg8]
+    # low_mem: every dataset of the module has at most 10,000 cells, so methods
+    # with an n_cells^2 memory wall (NDIMR) fit on a laptop. The cutoff is
+    # arbitrary; labels are per module, so d_integration (be1 27,815 cells,
+    # pancreas 12,115) is out as a whole.
+    provides: [runs_feat, runs_pca, runs_intg8, low_mem]
     outputs:
       - id: rawdata_h5ad
         path: "{module.id}.h5ad"
@@ -126,7 +136,7 @@ stages:
             labels_var: clusters.truth
             sample_var: study
       - id: d_pca
-        provides: { runs_pca: "yes" }
+        provides: { runs_pca: "yes", low_mem: "yes" }  # sc-mix, ~3.9k cells
         name: "R-based dataset downloads (PCA collection)"
         software_environment: r_conda
         repository:
@@ -138,7 +148,7 @@ stages:
             labels_var: cell_line
             sample_var: null
       - id: d_feat_sel
-        provides: { runs_feat: "yes" }
+        provides: { runs_feat: "yes", low_mem: "yes" }  # be1-subset, 5,000 cells
         name: "R-based dataset downloads (feature selection collection)"
         software_environment: r_conda
         repository:
@@ -151,7 +161,7 @@ stages:
             labels_var: Sample
             sample_var: Sample
       - id: d_annotation
-        provides: { runs_feat: "yes" }
+        provides: { runs_feat: "yes", low_mem: "yes" }  # cb, ~8.6k cells
         name: "R-based dataset downloads (cell type annotation collection)"
         software_environment: r_conda
         repository:
@@ -515,6 +525,50 @@ stages:
             n_components: 50
             random_seed: 42
             backend: gpu
+
+  # NDIMR: normalized dimensionality reduction. Like PCA, but on the full
+  # normalized matrix (no FEAT step), for methods that pick their own dimension
+  # and need the noise genes for it. Same output ids as PCA, so downstream
+  # stages consume it like any other embedding.
+  - id: NDIMR
+    resources:
+      cores: 4
+    inputs:
+      - normalized_h5
+    outputs:
+      - id: embedding_tsv
+        path: "{module.id}_embedding.tsv"
+      - id: loadings_tsv
+        path: "{module.id}_loadings.tsv"
+    modules:
+      # Random Matrix Theory denoising (Aparicio et al. 2020): PCA on the gene
+      # correlation matrix, keeping the components above the Tracy-Widom edge,
+      # so k is decided by the data, not fixed at 50.
+      # O(n_cells^2) memory, O(n_cells^3) time; refuses more than 40000 cells on
+      # CPU (~60 GB). nd_randomly_gpu is bounded by VRAM instead.
+      - id: nd_randomly
+        requires: { low_mem: "yes" }
+        name: "randomly RMT dimensionality reduction"
+        software_environment: "randomly"
+        repository:
+          url: https://github.com/omni-scrna/omni-randomly
+          commit: b3bfd5c
+          entrypoint: ndimr
+        parameters:
+          - random_seed: 42
+            backend: numpy
+      - id: nd_randomly_gpu
+        requires: { low_mem: "yes" }
+        name: "randomly RMT dimensionality reduction (cupy eigh)"
+        software_environment: "randomly_gpu"
+        requires_capabilities: [gpu]
+        repository:
+          url: https://github.com/omni-scrna/omni-randomly
+          commit: b3bfd5c
+          entrypoint: ndimr
+        parameters:
+          - random_seed: 42
+            backend: cupy
 
   - id: ISOMAP
     resources:
