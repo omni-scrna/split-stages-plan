@@ -1,0 +1,11 @@
+# NDIMR smoke test on the be1 fixture (ci/fixture-plan.sh): DATA, first FILT and
+# NORM combo per module, then randomly on every NORM arm. CPU arm only: --filter
+# skips capability pruning, so nd_randomly_gpu is left out by name; add
+# `nd_randomly_gpu: all` on a CUDA host.
+# Usage, after ci/fixture-plan.sh > benchmark_ci.yaml:
+#   ob run benchmark_ci.yaml --filter filters/ndimr.yaml
+picks:
+  DATA: {be1: all}
+  FILT: {'*': first}
+  NORM: {'*': first}
+  NDIMR: {nd_randomly: all}
