@@ -925,7 +925,7 @@ stages:
       - id: clusters_embedding_tsv
         path: "{module.id}_clusters.tsv"
     modules:
-      - id: cluster_optics
+      - id: cl_optics
         name: "scikit-learn OPTICS clustering"
         software_environment: "py_conda" # TODO: should we update this env?
         repository:
@@ -1015,7 +1015,7 @@ stages:
       - id: loadings_tsv
         path: "{module.id}_loadings.tsv"
     modules:
-      - id: cntfct
+      - id: pc_cntfct
         name: count-factor
         software_environment: count-factor
         repository:
