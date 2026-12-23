@@ -1,19 +1,26 @@
-# Mini integration benchmark on Hao 2021 (10k cells; batch = donor, 8 donors;
+# Mini integration benchmark on Hao 2021 (10k, 20k, 50k, 100k cells; batch = donor, 8 donors;
 # truth = celltype.l2). INTG8 -> NNG_C -> CLUST_C (Leiden on the corrected
 # embedding) -> INTG8_M, which scores each run against the ground truth:
 #   in_metrics_py  ari, nmi (CLUST_C clusters vs truth), label_asw, clisi
 #                  (corrected embedding vs truth), pcr (batch variance pre/post)
 #   in_metrics_r   CellMixS cms, entropy, isi (batch mixing), ldf_diff_mean
+# Unintegrated baseline: the same graph and clustering on the uncorrected PCA,
+# NNG -> CLUST -> CLUST_M. nn_scanpy and cl_scanpy take exactly the settings of
+# nn_scanpy_c and cl_scanpy_c, so each corrected run has a matching baseline.
+#   cl_metrics_r   ARI, AMI, FM, VM, EH, EC (poem) vs truth. ARI lines up with
+#                  in_metrics_py's ari; there is no NMI here (AMI is the
+#                  chance-adjusted version of it).
 # One NORM/FEAT/PCA path (nr_scrapper -> fe_scrapper -> pc_scrapper), the same
 # as the other hao filters, so DATA..PCA nodes are reused from earlier runs.
 #
-# Jobs (10k only):
+# Jobs per size:
 #   INTG8    5  harmony theta 0.1|2, seurat rpca k_anchor 5|20, scanorama
 #   NNG_C    5  nn_scanpy_c, one per corrected embedding
 #   CLUST_C 20  cl_scanpy_c: backend igraph|leidenalg x resolution 0.5|1.0
 #   INTG8_M 40  2 metric modules per CLUST_C run (INTG8_M reads the clusters,
 #               so in_metrics_r, which ignores them, also runs once per run)
-# ~70 jobs. Add d_hao2021_20k for a second size (doubles it).
+#   baseline 9  NNG 1, CLUST 4 (as CLUST_C), CLUST_M 4
+# ~80 jobs per size, ~320 for all four. Comment out sizes for a quicker run.
 # Usage: ob run benchmark_conda.yaml --continue-on-error --filter filters/hao-intg8-mini.yaml
 picks:
   DATA:
@@ -25,6 +32,11 @@ picks:
   NORM: {nr_scrapper: first}
   FEAT: {fe_scrapper: first}
   PCA: {pc_scrapper: first}
+  # unintegrated baseline
+  NNG: {nn_scanpy: first}
+  CLUST: {cl_scanpy: all}
+  CLUST_M: {'*': all}
+  # integration track
   INTG8: {in_harmony: all, in_seurat: all, in_scanorama: all}
   NNG_C: {'*': first}
   CLUST_C: {'*': all}
