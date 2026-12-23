@@ -42,7 +42,7 @@ picks:
     cl_scrapper_walktrap: first
     cl_bixverse: first
   CLUST_M: {'*': all}
-  CLUST_E: {cluster_optics: first}
+  CLUST_E: {cl_optics: first}
   # embedding-level metrics
   NORM_M: {'*': all}
   EMBED_M: {'*': all}

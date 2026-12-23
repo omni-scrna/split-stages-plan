@@ -3,7 +3,7 @@
 # every stage that reads embedding_tsv would otherwise run once per embedding
 # (downstream modules are profiled on the pc_scrapper embedding in hao-broad.yaml).
 #   ISOMAP  dr_isomap (first)                     [reads FEAT]
-#   CNTFCT  cntfct, all 3 flavors (newwave, scgbm, glmpca)   [reads FEAT]
+#   CNTFCT  pc_cntfct, all 3 flavors (newwave, scgbm, glmpca)   [reads FEAT]
 #   RDIMR   rd_bipca, rd_scvi (first)              [reads DATA + FILT, raw counts]
 # Per size: 6 jobs, 24 in all; DATA/FILT/NORM/FEAT are shared with the other hao filters.
 # Watch: scgbm and glmpca densify the count matrix (as.matrix); rd_scvi trains
@@ -19,5 +19,5 @@ picks:
   NORM: {nr_scrapper: first}
   FEAT: {fe_scrapper: first}
   ISOMAP: {dr_isomap: first}
-  CNTFCT: {cntfct: all}
+  CNTFCT: {pc_cntfct: all}
   RDIMR: {rd_bipca: first, rd_scvi: first}
