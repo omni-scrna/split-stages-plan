@@ -299,7 +299,7 @@ stages:
         software_environment: "seurat"
         repository:
           url: https://github.com/omni-scrna/seurat
-          commit: harmonize-params  # seurat: selection_type/method -> flavor; pin after merge
+          commit: claude-param-harmonize  # seurat: selection_type -> flavor (from harmonize-params); pin after merge
           entrypoint: select
         parameters:
           - flavor: ["seurat_vst", "seurat_vst_batch", "mixhvg"]
@@ -504,13 +504,13 @@ stages:
         software_environment: "rcppml"
         repository:
           url: https://github.com/omni-scrna/rcppml
-          commit: cb4621c
+          commit: claude-param-harmonize  # rcppml: backend -> device; pin after merge
           entrypoint: pca
         parameters:
           - solver: [lanczos, krylov]
             n_components: 50
             random_seed: 42
-            backend: cpu
+            device: cpu
 
       # Same stage, not strictly a PCA: nmf reads and writes the same
       # with factors named PC1..PCk so the downstream metrics and validators can read
@@ -526,13 +526,13 @@ stages:
         # TODO: Split nr_scanpy's two flavors into separate module ids to get the log one.
         repository:
           url: https://github.com/omni-scrna/rcppml
-          commit: cb4621c
+          commit: claude-param-harmonize  # rcppml: backend -> device; pin after merge
           entrypoint: nmf
         parameters:
           - loss: [mse]
             n_components: 50
             random_seed: 42
-            backend: cpu
+            device: cpu
 
       # GPU variants.
       # We split so that the DAG can run on GPU-less hosts
@@ -543,13 +543,13 @@ stages:
         software_environment: "rcppml"
         repository:
           url: https://github.com/omni-scrna/rcppml
-          commit: cb4621c
+          commit: claude-param-harmonize  # rcppml: backend -> device; pin after merge
           entrypoint: pca
         parameters:
           - solver: [lanczos, krylov]
             n_components: 50
             random_seed: 42
-            backend: gpu
+            device: gpu
 
       - id: pc_rcppml_nmf_gpu
         name: "RcppML NMF (GPU)"
@@ -558,13 +558,13 @@ stages:
         software_environment: "rcppml"
         repository:
           url: https://github.com/omni-scrna/rcppml
-          commit: cb4621c
+          commit: claude-param-harmonize  # rcppml: backend -> device; pin after merge
           entrypoint: nmf
         parameters:
           - loss: [mse]
             n_components: 50
             random_seed: 42
-            backend: gpu
+            device: gpu
 
   - id: ISOMAP
     resources:
@@ -665,13 +665,12 @@ stages:
         requires_capabilities: [gpu]
         repository:
           url: https://github.com/omni-scrna/rapids-singlecell
-          commit: ee6c825
+          commit: claude-param-harmonize  # rapids-singlecell: flavor dropped; pin after merge
           entrypoint: knn
         parameters:
           # rsc.pp.neighbors at the cuVS default
           - n_neighbors: 15
             random_seed: 42
-            flavor: "rapids"
 
   # GRAPH_M: graph metrics, one JSON per kNN graph.
   - id: GRAPH_M
@@ -721,24 +720,25 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: 9f2b818
+          commit: claude-param-harmonize  # scanpy: flavor igraph/leidenalg -> backend, partition_type -> objective; pin after merge
           entrypoint: cluster
         parameters:
-          - flavor: ["igraph", "leidenalg"]
+          - flavor: leiden
+            backend: ["igraph", "leidenalg"]
+            objective: modularity
             resolution: [0.5, 1.0]
             random_seed: 42
-            partition_type: RBConfiguration
       - id: cl_seurat
         name: "Seurat clustering"
         software_environment: "seurat"
         repository:
           url: https://github.com/omni-scrna/seurat
-          commit: 835dd0e
+          commit: claude-param-harmonize  # seurat: louvain_original -> louvain; pin after merge
           entrypoint: cluster
         parameters:
           - resolution: [0.5, 1.0]
             random_seed: 42
-            flavor: ["leiden", "louvain_original"]
+            flavor: ["leiden", "louvain"]
         #repository:
         #  url: https://github.com/omni-scrna/seurat
         #  commit: add-clustering
@@ -753,10 +753,14 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: 23e4b71
+          commit: claude-param-harmonize  # scrapper: flavor leiden|louvain|walktrap + objective; pin after merge
           entrypoint: cluster
         parameters:
-          - flavor: ["leiden_modularity", "leiden_cpm", "multilevel"]
+          - flavor: leiden
+            objective: ["modularity", "cpm"]
+            resolution: [0.5, 1.0]
+            random_seed: 42
+          - flavor: louvain
             resolution: [0.5, 1.0]
             random_seed: 42
       - id: cl_scrapper_walktrap
@@ -764,7 +768,7 @@ stages:
         software_environment: "scrapper"
         repository:
           url: https://github.com/omni-scrna/scrapper
-          commit: 23e4b71
+          commit: claude-param-harmonize  # scrapper: flavor leiden|louvain|walktrap + objective; pin after merge
           entrypoint: cluster
         parameters:
           - flavor: ["walktrap"]
@@ -830,10 +834,11 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/7-integrate
-          commit: 03bacd6
+          commit: claude-param-harmonize  # 7-integrate: add random_seed; pin after merge
           entrypoint: harmony-r
         parameters:
           - theta: [0.1, 2]
+            random_seed: 42
       - id: in_seurat
         requires: { runs_intg8: "yes" }
         name: "Seurat IntegrateLayers batch correction"
@@ -842,7 +847,7 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/seurat
-          commit: harmonize-params  # seurat: selection_type/method -> flavor; pin after merge
+          commit: claude-param-harmonize  # seurat: method -> flavor (from harmonize-params); pin after merge
           entrypoint: integrate
         parameters:
           - flavor: [rpca]
@@ -855,11 +860,12 @@ stages:
         #   - cntfct
         repository:
           url: https://github.com/omni-scrna/7-integrate-py
-          commit: 7658baa
+          commit: claude-param-harmonize  # 7-integrate-py: knn -> n_neighbors, add random_seed; pin after merge
           entrypoint: scanorama
         parameters:
-          - knn: [20]
+          - n_neighbors: [20]
             sigma: [15]
+            random_seed: 42
 
   - id: INTG8_M
     inputs:
@@ -878,24 +884,24 @@ stages:
         software_environment: "metrics_integration_r"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: 4756ab8
+          commit: claude-param-harmonize  # metrics: k/ldf_k -> n_neighbors/ldf_n_neighbors; pin after merge
           entrypoint: integration-r
         parameters:
-          - k: 20 # knn size for CellMixS cms/entropy/isi (evalIntegration)
+          - n_neighbors: 20 # knn size for CellMixS cms/entropy/isi (evalIntegration)
             n_dim: 10 # corrected-embedding dims used as the CellMixS subspace
             cell_min: 10 # min cells per batch for cms's Anderson-Darling test
-            ldf_k: 75 # knn size for CellMixS ldfDiff (matches ldfDiff's own default)
+            ldf_n_neighbors: 75 # knn size for CellMixS ldfDiff (matches ldfDiff's own default)
             ldf_n_dim: 20 # pre/post dims used for ldfDiff's LDF subspace (matches ldfDiff's own default)
       - id: in_metrics_py
         name: "Integration metrics in python (scib-metrics + sklearn)"
         software_environment: "metrics_scib"
         repository:
           url: https://github.com/omni-scrna/metrics
-          commit: 4756ab8
+          commit: claude-param-harmonize  # metrics: random_state -> random_seed; pin after merge
           entrypoint: integration-py
         parameters:
           - n_neighbors: 90 # knn graph size for clisi_knn (pynndescent)
-            random_state: 0 # random seed for the pynndescent approximate KNN search
+            random_seed: 0 # random seed for the pynndescent approximate KNN search
 
   - id: NNG_C
     inputs:
@@ -928,13 +934,14 @@ stages:
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
-          commit: 9f2b818
+          commit: claude-param-harmonize  # scanpy: flavor igraph/leidenalg -> backend, partition_type -> objective; pin after merge
           entrypoint: cluster
         parameters:
-          - flavor: ["igraph", "leidenalg"]
+          - flavor: leiden
+            backend: ["igraph", "leidenalg"]
+            objective: modularity
             resolution: [0.5, 1.0]
             random_seed: 42
-            partition_type: RBConfiguration
 
   - id: CLUST_E
     inputs:
@@ -948,7 +955,7 @@ stages:
         software_environment: "py_conda" # TODO: should we update this env?
         repository:
           url: https://github.com/omni-scrna/clustering-py
-          commit: harmonize-params  # clustering-py: cluster_method xi -> flavor optics_xi; pin after merge
+          commit: claude-param-harmonize  # clustering-py: flavor optics_xi, no random_seed; pin after merge
           entrypoint: cluster
         parameters:
           - min_samples: [10, 30, 50]
@@ -956,13 +963,11 @@ stages:
             metric: ["euclidean", "manhattan"]
             flavor: "optics_xi"
             xi: 0.05
-            random_seed: 42
           - min_samples: [10, 30, 50]
             algorithm: "brute"
             metric: "cosine"
             flavor: "optics_xi"
             xi: 0.05
-            random_seed: 42
       - id: cl_rapids_embed
         name: "rapids-singlecell embedding clustering (GPU)"
         software_environment: "rapids_singlecell"
@@ -1038,10 +1043,10 @@ stages:
         software_environment: count-factor
         repository:
           url: https://github.com/omni-scrna/count-factor
-          commit: harmonize-params  # count-factor: factorization_type -> flavor; pin after merge
+          commit: claude-param-harmonize  # count-factor: flavor, n_dim -> n_components; pin after merge
         parameters:
           - flavor: ["newwave", "scgbm", "glmpca"]
-            n_dim: 4
+            n_components: 4
             random_seed: 42
 
   # RDIMR: raw dimensionality reduction, for methods that take raw counts and do
@@ -1088,11 +1093,11 @@ stages:
         software_environment: "scvi"
         repository:
           url: https://github.com/omni-scrna/scvi
-          commit: 5a99dab
+          commit: claude-param-harmonize  # scvi: n_latent/n_top_genes -> n_components/number_selected; pin after merge
           entrypoint: dimred
         parameters:
-          - n_top_genes: 2000
-            n_latent: 10
+          - number_selected: 2000
+            n_components: 10
             max_epochs: 400
             random_seed: 42
             permutation_seed: 0

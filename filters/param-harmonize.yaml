@@ -1,0 +1,38 @@
+# Test for the claude-param-harmonize changes, part 1 of 2: the modules
+# downstream of the embedding. Hao 2021, 10k cells only; one embedding
+# (nr_scrapper -> fe_scrapper -> pc_scrapper) feeds everything, so these nodes
+# are shared with hao-broad.yaml. Part 2 (param-harmonize-embed.yaml) covers the
+# embedding producers; picking them here would rerun all of this once per embedding.
+#
+# What each pick tests:
+#   CLUST    cl_scanpy all (flavor leiden; backend igraph|leidenalg; objective modularity)  4
+#            cl_scrapper all (leiden x objective modularity|cpm, louvain)                     6
+#            cl_scrapper_walktrap all (flavor walktrap)                                        2
+#            cl_seurat all (flavor leiden|louvain)                                             4
+#   CLUST_E  cl_optics (no random_seed)                                                        1
+#   INTG8    in_harmony (+random_seed), in_scanorama (n_neighbors, +random_seed),
+#            in_seurat (flavor rpca, from harmonize-params)                                    3
+#   NNG_C -> CLUST_C  cl_scanpy_c all (as cl_scanpy)                                       3 + 12
+#   INTG8_M  in_metrics_r (n_neighbors, ldf_n_neighbors), in_metrics_py (random_seed)         6
+#   ~41 jobs on top of DATA..PCA and nn_scanpy.
+#
+# Left out: nn_rapids (flavor dropped) is GPU-only, and --filter skips capability
+# pruning. On a GPU node, add it to NNG; that doubles the CLUST picks (one graph each).
+# Usage: ob run benchmark_conda.yaml --continue-on-error --filter filters/param-harmonize.yaml
+picks:
+  DATA: {d_hao2021_10k: all}
+  FILT: {'*': first}
+  NORM: {nr_scrapper: first}
+  FEAT: {fe_scrapper: first}
+  PCA: {pc_scrapper: first}
+  NNG: {nn_scanpy: first}
+  CLUST:
+    cl_scanpy: all
+    cl_scrapper: all
+    cl_scrapper_walktrap: all
+    cl_seurat: all
+  CLUST_E: {cl_optics: first}
+  INTG8: {in_harmony: first, in_scanorama: first, in_seurat: first}
+  NNG_C: {'*': first}
+  CLUST_C: {'*': all}
+  INTG8_M: {'*': all}
