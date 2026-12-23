@@ -578,6 +578,11 @@ stages:
           commit: 4756ab8
           entrypoint: embedding-py
 
+  # Each kNN module writes only what its tool produces: /distances is the kNN graph
+  # (n_neighbors - 1 neighbours per cell, Euclidean), /connectivities the tool's own edge
+  # weights, named in each module below. They are not the same graph across tools:
+  #   scanpy, rapids-singlecell   UMAP's fuzzy simplicial set
+  #   bixverse (and seurat, brisc, when added)   a Jaccard SNN graph, each with its own pruning
   - id: NNG
     inputs:
       - embedding_tsv
@@ -586,7 +591,7 @@ stages:
         path: "{module.id}_neighbors.h5"
     modules:
       - id: nn_scanpy
-        name: "scanpy KNN graph"
+        name: "scanpy KNN graph; connectivities: UMAP fuzzy weights"
         software_environment: "scanpy"
         # exclude:   # is this needed? cntfct exclude from 65a3384, reason unknown; off for now
         #   - cntfct
@@ -600,7 +605,7 @@ stages:
             flavor: "umap"
       # exact kmknn kNN; connectivities are the Jaccard SNN graph (pruned < 1/16)
       - id: nn_bixverse
-        name: "bixverse KNN + SNN graph"
+        name: "bixverse KNN graph; connectivities: Jaccard SNN (pruned < 1/16)"
         software_environment: "bixverse"
         repository:
           url: https://github.com/omni-scrna/bixverse
@@ -610,7 +615,7 @@ stages:
           - n_neighbors: 15
             random_seed: 42
       - id: nn_rapids
-        name: "rapids-singlecell KNN graph (GPU)"
+        name: "rapids-singlecell KNN graph (GPU); connectivities: UMAP fuzzy weights"
         software_environment: "rapids_singlecell"
         requires_capabilities: [gpu]
         repository:
@@ -855,7 +860,7 @@ stages:
         path: "{module.id}_neighbors.h5"
     modules:
       - id: nn_scanpy_c
-        name: "scanpy KNN graph (corrected embedding)"
+        name: "scanpy KNN graph (corrected embedding); connectivities: UMAP fuzzy weights"
         software_environment: "scanpy"
         repository:
           url: https://github.com/omni-scrna/scanpy
