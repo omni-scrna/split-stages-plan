@@ -1,0 +1,25 @@
+# Test for the claude-param-harmonize changes, part 2 of 2: the embedding
+# producers. Hao 2021, 10k cells only. Stops at the embeddings (see
+# param-harmonize.yaml for the downstream modules).
+#
+# What each pick tests:
+#   FEAT    fe_seurat all (flavor seurat_vst|seurat_vst_batch|mixhvg, from harmonize-params)  3
+#           fe_scrapper (shared upstream)
+#   PCA     pc_rcppml (device cpu), pc_rcppml_nmf (device cpu), first each
+#   CNTFCT  pc_cntfct all (n_components; flavor newwave|scgbm|glmpca)
+#   RDIMR   rd_scvi (n_components, number_selected)                                    1
+# PCA and CNTFCT read FEAT, so they run once per FEAT variant (fe_scrapper + 3
+# fe_seurat = 4): 4 x (2 + 3) = 20 jobs. ~24 jobs in all.
+#
+# Left out: pc_rcppml_gpu and pc_rcppml_nmf_gpu (device gpu) are GPU-only, and
+# --filter skips capability pruning. On a GPU node, add them to PCA (first each).
+# Watch: rd_scvi trains 400 epochs on CPU, which takes a while even at 10k cells.
+# Usage: ob run benchmark_conda.yaml --continue-on-error --filter filters/param-harmonize-embed.yaml
+picks:
+  DATA: {d_hao2021_10k: all}
+  FILT: {'*': first}
+  NORM: {nr_scrapper: first}
+  FEAT: {fe_scrapper: first, fe_seurat: all}
+  PCA: {pc_rcppml: first, pc_rcppml_nmf: first}
+  CNTFCT: {pc_cntfct: all}
+  RDIMR: {rd_scvi: first}

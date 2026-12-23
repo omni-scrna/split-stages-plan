@@ -79,7 +79,9 @@ mkdir -p logs
 #ob run benchmark_conda.yaml --unpinned -c 20 --continue-on-error
 #ob run benchmark_conda.yaml --unpinned -c 20 --until CLUST --filter filters/bixverse.yaml
 #ob run benchmark_conda.yaml --unpinned -c 20 --filter filters/7-integrate.yaml
-ob run benchmark_conda.yaml --unpinned -c 20 --filter filters/sklearn.yaml
+#ob run benchmark_conda.yaml --unpinned -c 20 --filter filters/count-factor.yaml 
+ob run benchmark_conda.yaml --unpinned -c 20 --continue-on-error --filter filters/hao-scaling.yaml
+ob run benchmark_conda.yaml --unpinned -c 20 --continue-on-error --filter filters/hao-scaling-pca.yaml
 #ob run benchmark_conda.yaml --unpinned -c 20 --filter filters/scvi.yaml
 #ob run benchmark_conda.yaml --unpinned -c 20 --until DATA
 #ob run benchmark_conda.yaml --unpinned -c 20 --filter filters/until-pca-gpu.yaml

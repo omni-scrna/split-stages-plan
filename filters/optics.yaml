@@ -1,4 +1,4 @@
-# runs the clustering-py module (CLUST_E: cluster_optics, all 21 combos) on be1, over one
+# runs the clustering-py module (CLUST_E: cl_optics, all 21 combos) on be1, over one
 # FILT/NORM/FEAT/PCA stream; CLUST_E reads only the PCA embedding (embedding_tsv).
 # `all` covers every algorithm/metric pairing, including brute + cosine; use `first` for one job.
 # Usage: ob run benchmark_conda.yaml --filter filters/optics.yaml
@@ -9,4 +9,4 @@ picks:
   NORM: {nr_scrapper: first}
   FEAT: {fe_scrapper: first}
   PCA:  {pc_scrapper: first}
-  CLUST_E: {cluster_optics: all}
+  CLUST_E: {cl_optics: all}
